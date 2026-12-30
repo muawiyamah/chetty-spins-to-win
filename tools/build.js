@@ -39,7 +39,7 @@ function note(file) {
 }
 
 const TOPICS = [[2, 'Externalities, Public Goods & Internalities'], [3, 'Unemployment Insurance'], [4, 'Health Insurance'],
-  [5, 'Social Security'], [9, 'Tax Design']];
+  [5, 'Social Security'], [6, 'Education'], [9, 'Taxation: Labour Supply, ETI and Design (Lectures 7-9)']];
 const NOTES = { 3: 'PP410_L03_Unemployment-Insurance.md', 4: 'PP410_L04_Health-Insurance.md', 5: 'PP410_L05_Social-Security.md' };
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
