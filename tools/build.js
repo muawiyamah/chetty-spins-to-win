@@ -9,7 +9,7 @@ const esc = md.utils.escapeHtml;
 
 // Pictures referred to in the notes are drawn as interactive figures instead
 const FIGURES = { 'EFC-diagrams': 'diagram', 'five-person-market': 'market', 'moral-hazard': 'hazard', 'who-is-covered': 'covered', 'spiral': 'spiral',
-  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels' };
+  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti' };
 
 // Obsidian callouts ("> [!question]- title") become collapsible boxes
 function render(text) {
@@ -33,6 +33,7 @@ function note(file) {
   const introEnd = src.indexOf('\n## ');   // only the opening box: elsewhere it would break $$ maths
   src = src.slice(0, introEnd).replace(/^(> .*)(?=\n> )/gm, '$1  ') + src.slice(introEnd);
   let n = 0;
+  src = src.replace(/^> \[!\w+\] (.*)$/gm, '> **$1**\n>');   // boxes that don't fold
   return render(src).replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => `<div data-widget="${embeds[i]}"></div>`)
     .replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
     .replace(/<h2>/g, () => `<h2 id="s${++n}">`).replace(/<h1>[\s\S]*?<\/h1>/, '');
@@ -41,6 +42,8 @@ function note(file) {
 const TOPICS = [[2, 'Externalities, Public Goods & Internalities'], [3, 'Unemployment Insurance'], [4, 'Health Insurance'],
   [5, 'Social Security'], [6, 'Education'], [9, 'Taxation: Labour Supply, ETI and Design (Lectures 7-9)']];
 const NOTES = { 3: 'PP410_L03_Unemployment-Insurance.md', 4: 'PP410_L04_Health-Insurance.md', 5: 'PP410_L05_Social-Security.md' };
+// Topics taught over several lectures get a page of cards, one per lecture
+const LECTURES = { 9: [[7, 'Labour Supply'], [8, 'Taxable Income Responses', 'PP410_L08_Taxable-Income.md'], [9, 'Tax Design']] };
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
 function page(file, tabTitle, heading, sub, body, scripts = '') {
@@ -64,12 +67,21 @@ ${scripts}<script src="assets/page.js"></script>
 `);
 }
 
-const cards = TOPICS.map(([n, t]) => `<a class="card${NOTES[n] ? '' : ' soon'}" href="topic-${n}.html"><span>Topic ${n}</span><strong>${esc(t)}</strong><small>${NOTES[n] ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
+const ready = n => NOTES[n] || (LECTURES[n] || []).some(l => l[2]);
+const cards = TOPICS.map(([n, t]) => `<a class="card${ready(n) ? '' : ' soon'}" href="topic-${n}.html"><span>Topic ${n}</span><strong>${esc(t)}</strong><small>${ready(n) ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
 page('index.html', 'PP410 study notes', 'Study notes', 'PP410', `<div class="tabs"><a class="on" href="index.html">Topics</a><a href="exam-strategy.html">Exam strategy</a></div>\n<div class="cards">\n${cards}\n</div>`);
 
 for (const [n, t] of TOPICS) {
   const heading = `Topic ${n}: ${t}`;
-  if (NOTES[n]) page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', note(NOTES[n]), '<script src="assets/widgets.js"></script>\n');
+  if (LECTURES[n]) {
+    page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', `<div class="cards">\n${LECTURES[n].map(([l, name, file]) =>
+      `<a class="card${file ? '' : ' soon'}" href="lecture-${l}.html"><span>Lecture ${l}</span><strong>${esc(name)}</strong><small>${file ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n')}\n</div>\n<p><a href="index.html">← All topics</a></p>`);
+    for (const [l, name, file] of LECTURES[n]) {
+      const title = `Lecture ${l}: ${name}`, back = `<p><a href="topic-${n}.html">← Topic ${n} lectures</a></p>\n`;
+      page(`lecture-${l}.html`, `${title} · PP410`, title, `PP410 · Topic ${n}`, back + (file ? note(file) : '<p class="empty">These notes are not up yet.</p>'), file ? '<script src="assets/widgets.js"></script>\n' : '');
+    }
+  }
+  else if (NOTES[n]) page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', note(NOTES[n]), '<script src="assets/widgets.js"></script>\n');
   else page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
 }
 

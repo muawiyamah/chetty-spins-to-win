@@ -5,3 +5,5 @@
 [Topic 3: Unemployment Insurance](PP410_L03_Unemployment-Insurance.md)
 
 [Topic 5: Social Security and Pensions](PP410_L05_Social-Security.md)
+
+[Lecture 8: Taxable Income Responses](PP410_L08_Taxable-Income.md)

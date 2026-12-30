@@ -354,4 +354,78 @@
     say([['Contribution rate needed (t)', fix(t, 1) + '%', true], ['To hold t at 8%, pensions must be', fix(800 / v.d, 1) + '% of wages'], ['To hold t at 8%, retirees per 100 workers', fix(800 / v.r, 1)]]);
   });
   }
+
+  if (/^Lecture 8:/.test(document.querySelector('header h1').textContent)) {
+  const money = v => gbp(v, 0);
+  widget('eti', 'Play: the revenue you lose is the extra deadweight loss', 'Raise a flat tax and watch the strip the Treasury gains (dM) and the strip it loses (dB). Average income is £40,000; the figures are first-order approximations.', {
+    height: 215, controls: [{ id: 't', label: 'Tax rate now (%)', min: 10, max: 70, value: 50 }, { id: 'd', label: 'Rise (points)', min: 1, max: 15, value: 10 }, { id: 'e', label: 'ETI (ε)', min: 0, max: 1, step: 0.05, value: 0.5 }],
+    buttons: [['The worked example', { t: 50, d: 1, e: 0.25 }]],
+  }, (v, s, say) => {
+    const t = v.t / 100, d = v.d / 100, e = v.e, z = 40000, dM = z * d, lost = t / (1 - t) * e * z * d;
+    const n = 1 - t, n2 = n - d, width = 1 - Math.min(0.9, e * d / n);
+    const X = q => 34 + q * 240, Y = p => 185 - p * 160, q = X(1), q2 = X(width);
+    rect(s, 34, Y(n), q2 - 34, Y(n2) - Y(n), 'fill-trt'); rect(s, q2, Y(1), q - q2, Y(n) - Y(1), 'loss');
+    poly(s, [[q, Y(1)], [q + 70, Y(1)], [q, Y(n)]], 'grey');
+    line(s, 34, 185, 352, 185, 'axis'); line(s, 34, 12, 34, 185, 'axis');
+    line(s, 34, Y(1), q + 70, Y(1), 'mark'); line(s, 34, Y(n), q, Y(n), 'mark'); line(s, 34, Y(n2), q2, Y(n2), 'mark dash');
+    line(s, q, Y(n), q + 70, Y(1), 'mark');
+    line(s, q, Y(n), q, 185, 'rule'); line(s, q2, Y(n2), q2, 185, 'rule');
+    text(s, 28, Y(1) + 4, '1', 'mut', 'end'); text(s, 28, Y(n) + 4, '1−τ', 'mut', 'end');
+    text(s, q, 198, 'z', '', 'middle'); if (q - q2 > 9) text(s, q2, 198, 'z′', '', 'middle');
+    text(s, 38, 14, 'Net-of-tax rate', 'mut'); text(s, 352, 198, 'Income', 'mut', 'end');
+    legend(s, 212, [['fill-trt', 'dM gained', 1], ['loss', 'dB lost', 1], ['grey', 'Existing loss', 1]]);
+    say([['Mechanical gain per person (dM)', money(dM)], ['Lost through behaviour (dB)', money(lost)], ['Net revenue', money(dM - lost)], ['Extra deadweight loss', money(lost), true], ['Share of the mechanical gain lost', pct(lost / dM)]]);
+  });
+
+  widget('3.5', 'Play: where is the peak?', 'Top-bracket Laffer rate τ* = 1 / (1 + αε). The coloured line is your α; the dashed lines are α = 1 (flat tax) and α = 3.5.', {
+    height: 215, controls: [{ id: 'e', label: 'ETI (ε)', min: 0, max: 1, step: 0.05, value: 0.5 }, { id: 'a', label: 'Pareto parameter (α)', min: 1, max: 3.5, step: 0.1, value: 2 }, { id: 't', label: 'Actual total marginal rate (%)', min: 20, max: 90, value: 45 }],
+    buttons: [['UK, income tax only', { a: 2, t: 45 }], ['UK, everything in', { a: 2, t: 62 }]],
+  }, (v, s, say) => {
+    const star = (e, a) => 1 / (1 + a * e), X = e => 34 + e * 306, Y = r => 180 - r * 160;
+    axes(s, 180, 'ETI (ε)', 'Revenue-maximising rate');
+    for (const [a, cls] of [[1, 'rule'], [3.5, 'rule'], [v.a, 'est']]) curve(s, Array.from({ length: 41 }, (_, i) => [X(i / 40), Y(star(i / 40, a))]), cls);
+    line(s, 34, Y(v.t / 100), 340, Y(v.t / 100), 'ctl dash'); dot(s, X(v.e), Y(star(v.e, v.a)));
+    for (const r of [0.5, 1]) text(s, 28, Y(r) + 4, r * 100 + '%', 'mut', 'end');
+    text(s, X(0), 194, '0', 'mut', 'middle'); text(s, X(0.5), 194, '0.5', 'mut', 'middle'); text(s, X(1), 194, '1', 'mut', 'middle');
+    legend(s, 211, [['est', 'τ* for your α'], ['ctl', 'Actual rate']]);
+    const r = star(v.e, v.a), gap = v.t / 100 - r;
+    say([['Revenue-maximising rate', pct(r), true], ['Share of a small rise lost to behaviour', pct(v.t / (100 - v.t) * v.e * v.a)], ['The actual rate is', Math.abs(gap) < 0.006 ? 'about at the peak' : gap < 0 ? 'below the peak' : 'past the peak', true]]);
+  });
+
+  widget('6.5', 'Play: a trend in top incomes', 'The simple estimate assumes the top share would have stayed flat. The reform moves the net-of-tax rate by about 29%, as TRA86 did.', {
+    height: 228, controls: [{ id: 'e', label: 'True ETI', min: 0, max: 1, step: 0.05, value: 0.4 }, { id: 'g', label: 'Top share trend without reform (% a year)', min: -2, max: 6, step: 0.5, value: 3 }, { id: 'n', label: 'Years from before to after', min: 1, max: 6, value: 3 }, { id: 'r', label: 'The reform is a tax rise instead', check: true }],
+  }, (v, s, say) => {
+    const dn = v.r ? -0.255 : 0.255, g = v.g / 100, jump = v.e * dn, est = v.e + g * v.n / dn;
+    const X = t => 34 + (t + 4) / 10 * 306, Y = y => 105 - y * 150;
+    axes(s, 180, 'Years', 'log top income share');
+    curve(s, [[X(-4), Y(-4 * g)], [X(0), Y(0)], [X(v.n), Y(g * v.n + jump)]], 'trt');
+    line(s, X(0), Y(0), X(v.n), Y(g * v.n), 'est dash'); line(s, X(0), Y(0), X(v.n), Y(0), 'mark dash');
+    line(s, X(0), 20, X(0), 180, 'rule'); text(s, X(0), 194, 'reform', 'mut', 'middle'); dot(s, X(v.n), Y(g * v.n + jump));
+    legend(s, 222, [['trt', 'Actual'], ['est', 'No reform'], ['mark', 'Assumed flat']]);
+    say([['True ETI', fix(v.e)], ['What the simple estimate says', fix(est), true], ['Bias', Math.abs(est - v.e) < 0.005 ? 'none' : est > v.e ? 'upwards' : 'downwards', true]]);
+  });
+
+  widget('7.3', 'Play: when the control group is treated too', 'Both groups get a tax cut. The estimate divides the gap in income growth by the gap in tax changes.', {
+    height: 0, controls: [{ id: 'a', label: 'ETI of the more-treated group', min: 0, max: 1, step: 0.05, value: 0.5 }, { id: 'b', label: 'ETI of the comparison group', min: 0, max: 1, step: 0.05, value: 0 }, { id: 'k', label: 'Comparison cut, as % of the treated cut', min: 0, max: 90, step: 5, value: 50 }],
+  }, (v, s, say) => {
+    const k = v.k / 100, est = (v.a - k * v.b) / (1 - k);
+    say([['True ETI of the treated group', fix(v.a)], ['DiD estimate', fix(est), true], ['The estimate is', Math.abs(est - v.a) < 0.005 ? 'right' : est > v.a ? 'too high' : 'too low', true]]);
+  });
+
+  widget('9.2', 'Play: bunching at a kink', 'People who would have earned just above the £50,270 threshold stop at it. A bigger ETI or a bigger jump pulls them from further up.', {
+    height: 200, controls: [{ id: 'e', label: 'ETI (ε)', min: 0, max: 1, step: 0.05, value: 0.3 }, { id: 't', label: 'Rate below the threshold (%)', min: 0, max: 50, value: 20 }, { id: 'j', label: 'Jump in the rate (points)', min: 0, max: 30, value: 20 }],
+  }, (v, s, say) => {
+    const k = 50270, rel = v.e * (v.j / 100) / (1 - v.t / 100), dz = rel * k;
+    const f = z => Math.exp(-(((z - 40000) / 17000) ** 2) / 2), X = z => 34 + (z - 15000) / 75000 * 306, Y = y => 170 - y * 110;
+    const span = (a, b) => Array.from({ length: 31 }, (_, i) => a + (b - a) * i / 30);
+    if (dz > 0) poly(s, [[X(k), 170], ...span(k, k + dz).map(z => [X(z), Y(f(z))]), [X(k + dz), 170]], 'loss');
+    axes(s, 170, 'Taxable income', 'Number of people');
+    curve(s, span(15000, k).map(z => [X(z), Y(f(z))]), 'trt');
+    curve(s, span(k, 90000).map(z => [X(z), Y(f(z + dz))]), 'trt');
+    curve(s, span(k, 90000).map(z => [X(z), Y(f(z))]), 'rule');
+    if (dz > 0) rect(s, X(k) - 3, Y(f(k) + Math.min(0.55, rel * 2.5)), 6, 170 - Y(f(k) + Math.min(0.55, rel * 2.5)), 'fill-est');
+    text(s, X(k), 184, 'z*', '', 'middle');
+    say([['Furthest person who moves down (dz*)', money(dz), true], ['As a share of the threshold', fix(rel * 100, 1) + '%'], ['Bunching', dz > 0 ? 'a spike at the threshold' : 'none', true]]);
+  });
+  }
 })();
