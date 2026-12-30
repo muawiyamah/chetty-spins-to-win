@@ -70,10 +70,26 @@ ${scripts}<script src="assets/page.js"></script>
 }
 
 const cards = TOPICS.map(([n, t]) => `<a class="card${n === READY ? '' : ' soon'}" href="topic-${n}.html"><span>Topic ${n}</span><strong>${esc(t)}</strong><small>${n === READY ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
-page('index.html', 'PP410 study notes', 'Study notes', 'PP410', `<div class="cards">\n${cards}\n</div>`);
+page('index.html', 'PP410 study notes', 'Study notes', 'PP410', `<div class="tabs"><a class="on" href="index.html">Topics</a><a href="exam-strategy.html">Exam strategy</a></div>\n<div class="cards">\n${cards}\n</div>`);
 
 for (const [n, t] of TOPICS) {
   const heading = `Topic ${n}: ${t}`;
   if (n === READY) page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', html, '<script src="assets/widgets.js"></script>\n');
   else page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
 }
+
+// Exam strategy: its own tab, built from the .md with personal to-dos and reminders left out
+const tabs = on => `<div class="tabs"><a${on === 0 ? ' class="on"' : ''} href="index.html">Topics</a><a${on === 1 ? ' class="on"' : ''} href="exam-strategy.html">Exam strategy</a></div>`;
+let plan = fs.readFileSync(path.join(root, 'PP410_Exam_Strategy.md'), 'utf8').replace(/\r\n/g, '\n')
+  .replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^# .*\n/m, '');
+const swap = (from, to) => { if (!plan.includes(from)) throw new Error('Strategy text changed: ' + from); plan = plan.replace(from, to); };
+const cut = (from, to) => { const a = plan.indexOf(from), b = plan.indexOf(to); if (a < 0 || b < a) throw new Error('Strategy section changed: ' + from); plan = plan.slice(0, a) + plan.slice(b); };
+swap(' Corrections from the later audit are already built in.', '');
+swap(' in the project files:', ':');
+swap('**Confirm it with Ben or Prof. Spinnewijn.**', '**Worth confirming.**');
+cut('## 4. To do', '## 5. How reliable is this?');
+swap('## 5. How reliable is this?', '## 4. How reliable is this?');
+plan = plan.replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/^> \[!\w+\] (.*)$/gm, '> **$1**\n>');
+const planHtml = md.render(plan).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
+  .split('<h2>').map((part, i) => i ? `<h2 id="s${i}">${part}` : part).join('');
+page('exam-strategy.html', 'Exam strategy · PP410', 'Exam strategy', 'PP410', tabs(1) + planHtml);

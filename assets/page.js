@@ -78,6 +78,7 @@
       b.textContent = open ? 'Hide answers' : 'Show answers';
     });
     tools.append(collapse, answers, themeButton);
+    if (!main.querySelector('details')) answers.remove();
 
     // Search: paragraphs, list items, table rows, headings and questions
     const blocks = [...main.querySelectorAll('h2,h3,p,li,tr,summary')].filter(n => !n.closest('.disclaimer,figure'))
@@ -124,6 +125,7 @@
     const list = el('ul', { class: 'outline' });
     JSON.parse(document.body.dataset.topics)
       .forEach(([n, t]) => list.append(el('li', {}, el('a', { href: `topic-${n}.html` }, `${n}. ${t}`))));
+    list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')));
     tools.append(themeButton);
     menu.append(list, tools);
   }
