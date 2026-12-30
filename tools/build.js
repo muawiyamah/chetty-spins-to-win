@@ -9,7 +9,8 @@ const esc = md.utils.escapeHtml;
 
 // Pictures referred to in the notes are drawn as interactive figures instead
 const FIGURES = { 'EFC-diagrams': 'diagram', 'five-person-market': 'market', 'moral-hazard': 'hazard', 'who-is-covered': 'covered', 'spiral': 'spiral',
-  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti' };
+  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti',
+  '1-tax-rise': 'taxrise', '2-fixed-cost': 'fixedcost', '3-in-work-credit': 'credit', '4-control-groups': 'controls' };
 
 // Obsidian callouts ("> [!question]- title") become collapsible boxes
 function render(text) {
@@ -43,7 +44,7 @@ const TOPICS = [[2, 'Externalities, Public Goods & Internalities'], [3, 'Unemplo
   [5, 'Social Security'], [6, 'Education'], [9, 'Taxation: Labour Supply, ETI and Design (Lectures 7-9)']];
 const NOTES = { 3: 'PP410_L03_Unemployment-Insurance.md', 4: 'PP410_L04_Health-Insurance.md', 5: 'PP410_L05_Social-Security.md' };
 // Topics taught over several lectures get a page of cards, one per lecture
-const LECTURES = { 9: [[7, 'Labour Supply'], [8, 'Taxable Income Responses', 'PP410_L08_Taxable-Income.md'], [9, 'Tax Design']] };
+const LECTURES = { 9: [[7, 'Labour Supply', 'PP410_L07_Labour-Supply.md'], [8, 'Taxable Income Responses', 'PP410_L08_Taxable-Income.md'], [9, 'Tax Design']] };
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
 function page(file, tabTitle, heading, sub, body, scripts = '') {

@@ -428,4 +428,115 @@
     say([['Furthest person who moves down (dz*)', money(dz), true], ['As a share of the threshold', fix(rel * 100, 1) + '%'], ['Bunching', dz > 0 ? 'a spike at the threshold' : 'none', true]]);
   });
   }
+
+  if (/^Lecture 7:/.test(document.querySelector('header h1').textContent)) {
+  const span = (a, b, n = 60) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+  const ticks = (s, X, Y, xs, ys, fx = x => x, fy = y => y) => {
+    for (const x of xs) text(s, X(x), Y(0) + 13, fx(x), 'mut', 'middle');
+    for (const y of ys) text(s, 28, Y(y) + 4, fy(y), 'mut', 'end');
+  };
+
+  widget('taxrise', 'Play: substitution and income effects', 'Utility is ln c + ln(16 − h), which gives the worked example: £20 of other income, and A, B and C at 7, 4.4 and 6.3 hours.', {
+    height: 245, controls: [{ id: 'n', label: 'Net wage after the tax change (£)', min: 4, max: 14, step: 0.5, value: 6 }, { id: 'y', label: 'Income without working (£)', min: 0, max: 60, step: 5, value: 20 }],
+    buttons: [['A tax rise (£10 to £6)', { n: 6, y: 20 }], ['A tax cut (£10 to £14)', { n: 14, y: 20 }]],
+  }, (v, s, say) => {
+    const n = v.n, y = v.y, best = w => Math.max(0, 8 - y / (2 * w));
+    const hA = best(10), cA = 10 * hA + y, KA = cA * (16 - hA), hB = Math.max(0, 16 - Math.sqrt(KA / n)), cB = KA / (16 - hB);
+    const hC = best(n), cC = n * hC + y, KC = cC * (16 - hC);
+    const X = h => 34 + h / 12 * 306, Y = c => 190 - c / 180 * 175;
+    axes(s, 190, 'Hours worked h', 'Consumption c'); ticks(s, X, Y, [0, 4, 8, 12], [50, 100, 150]);
+    const ic = (K, cls) => curve(s, span(0, 12).filter(h => K / (16 - h) <= 180).map(h => [X(h), Y(K / (16 - h))]), cls);
+    ic(KA, 'trt'); ic(KC, 'est');
+    // budget lines stop at the edges of the plot
+    const budget = (c0, slope, cls) => { const from = Math.max(0, -c0 / slope), to = Math.min(11, (180 - c0) / slope); if (to > from) line(s, X(from), Y(c0 + slope * from), X(to), Y(c0 + slope * to), cls); };
+    budget(y, 10, 'mark'); budget(y, n, 'mark dash'); budget(cB - n * hB, n, 'rule');
+    for (const [h, c, name, dx] of [[hA, cA, 'A', -12], [hB, cB, 'B', -12], [hC, cC, 'C', 6]]) { line(s, X(h), Y(c), X(h), 190, 'rule'); dot(s, X(h), Y(c)); text(s, X(h) + dx, Y(c) + (name === 'C' ? 12 : -5), name); }
+    legend(s, 232, [['mark', 'Old budget'], ['mark dash', 'New budget'], ['trt', 'Old u'], ['est', 'New u']]);
+    const r1 = h => Math.round(h * 10) / 10; // so the rows add up as in the note
+    const signed = d => (d > 0.005 ? '+' : '') + fix(d, 1) + ' hours';
+    say([['Substitution effect (A to B)', signed(r1(hB) - r1(hA))], ['Income effect (B to C)', signed(r1(hC) - r1(hB))], ['Total change in hours', signed(r1(hC) - r1(hA)), true]]);
+  });
+
+  widget('3.3', 'Play: the deadweight loss triangle', 'Straight-line labour supply with a fixed wage of 1. The triangle is the total loss; the strip is what 5 more points of tax would add.', {
+    height: 232, controls: [{ id: 't', label: 'Tax rate (%)', min: 0, max: 60, value: 30 }, { id: 'e', label: 'Elasticity (ε)', min: 0, max: 1, step: 0.05, value: 0.4 }],
+    buttons: [['Tax of 20%', { t: 20 }], ['Double it to 40%', { t: 40 }]],
+  }, (v, s, say) => {
+    const t = v.t / 100, e = v.e, H = p => 1 - e * (1 - p), X = h => 34 + h / 1.1 * 306, Y = p => 190 - p * 160;
+    const t2 = Math.min(0.99, t + 0.05), dwl = x => e * x * x / 2;
+    axes(s, 190, 'Hours', 'Wage');
+    poly(s, [[X(H(1 - t2)), Y(1 - t2)], [X(H(1 - t2)), Y(1)], [X(H(1 - t)), Y(1)], [X(H(1 - t)), Y(1 - t)]], 'grey');
+    poly(s, [[X(H(1 - t)), Y(1 - t)], [X(H(1 - t)), Y(1)], [X(H(1)), Y(1)]], 'loss');
+    line(s, 34, Y(1), 340, Y(1), 'mark'); line(s, 34, Y(1 - t), X(H(1 - t)), Y(1 - t), 'mark dash');
+    curve(s, span(0, 1.08).map(p => [X(H(p)), Y(p)]), 'trt'); line(s, X(H(1 - t)), Y(1), X(H(1 - t)), 190, 'rule');
+    text(s, 28, Y(1) + 4, 'w', 'mut', 'end'); text(s, 38, Y(1 - t) + 13, '(1−τ)w', 'mut');
+    legend(s, 228, [['trt', 'Labour supply'], ['loss', 'Loss now', 1], ['grey', 'Added by +5 points', 1]]);
+    say([['Loss per lost hour (τw)', pct(t)], ['Total loss, as a share of no-tax earnings', pct(dwl(t))], ['Extra loss from 5 more points', pct(dwl(t2) - dwl(t)), true]]);
+  });
+
+  widget('fixedcost', 'Play: a fixed cost of work', 'Other income £40; dislike of work is θh²/2. Ann has θ = 2 and Bea θ = 2.5. Try raising the wage or cutting the cost.', {
+    height: 245, controls: [{ id: 'w', label: 'Net wage (£)', min: 8, max: 14, step: 0.5, value: 10 }, { id: 'f', label: 'Fixed cost of working (£)', min: 0, max: 35, value: 22 }, { id: 'k', label: 'Dislike of work (θ)', min: 1.5, max: 4, step: 0.1, value: 2.5 }],
+    buttons: [['Ann', { w: 10, f: 22, k: 2 }], ['Bea', { w: 10, f: 22, k: 2.5 }], ['Bea at £11', { w: 11, f: 22, k: 2.5 }], ['Bea, cost cut to £19', { w: 10, f: 19, k: 2.5 }]],
+  }, (v, s, say) => {
+    const w = v.w, F = v.f, k = v.k, h = w / k, gain = w * w / (2 * k), works = gain > F, u = 40 - F + w * h - k * h * h / 2;
+    const X = q => 34 + q / 10 * 306, Y = c => 190 - c / 150 * 175;
+    axes(s, 190, 'Hours worked h', 'Consumption c'); ticks(s, X, Y, [0, 2, 4, 6, 8, 10], [40, 80, 120]);
+    const ic = (base, cls) => curve(s, span(0, 10).filter(q => base + k * q * q / 2 <= 150).map(q => [X(q), Y(base + k * q * q / 2)]), cls);
+    ic(40, 'trt'); ic(u, 'est');
+    line(s, X(0), Y(40 - F), X(8), Y(40 - F + w * 8), 'mark'); line(s, X(0), Y(40), X(0), Y(40 - F), 'est');
+    dot(s, X(0), Y(40)); line(s, X(h), Y(40 - F + w * h), X(h), 190, 'rule'); dot(s, X(h), Y(40 - F + w * h));
+    legend(s, 232, [['trt', 'Not working'], ['est', 'Best job'], ['mark', 'Budget']]);
+    say([['Best hours if working', fix(h, 1)], ['Gain before the fixed cost', gbp(gain, 1)], ['Fixed cost', gbp(F, 0)], ['Chooses', works ? 'to work ' + fix(h, 1) + ' hours' : 'not to work', true]]);
+  });
+
+  widget('4.5', 'Play: the participation tax rate', 'Small taxes stack up. The defaults are the worked example.', {
+    height: 0, controls: [{ id: 'i', label: 'Income and worker payroll tax (%)', min: 0, max: 60, value: 30 }, { id: 'b', label: 'Benefits lost (%)', min: 0, max: 60, value: 20 }, { id: 'f', label: 'Employer payroll tax (%)', min: 0, max: 40, value: 25 }, { id: 'c', label: 'Consumption tax (%)', min: 0, max: 30, value: 25 }],
+    buttons: [['No benefits lost', { b: 0 }]],
+  }, (v, s, say) => {
+    const top = 1 - (v.i + v.b) / 100, bottom = (1 + v.f / 100) * (1 + v.c / 100);
+    say([['Kept from £1 of pay', fix(top)], ['Divided by', fix(bottom, 3)], ['Share of the job’s cost that becomes consumption', pct(top / bottom)], ['Participation tax rate', pct(1 - top / bottom), true]]);
+  });
+
+  widget('credit', 'Play: move along the credit', '40p per £1 up to £10,000, flat at £4,000 to £15,000, then withdrawn. Change the phase-out rate to see the trade-off.', {
+    height: 240, controls: [{ id: 'z', label: 'Earnings (£)', min: 0, max: 45000, step: 500, value: 20000 }, { id: 'r', label: 'Phase-out rate (%)', min: 10, max: 50, step: 2, value: 20 }],
+    buttons: [['Phase-in', { z: 5000 }], ['Plateau', { z: 12000 }], ['Phase-out', { z: 20000 }]],
+  }, (v, s, say) => {
+    const r = v.r / 100, end = 15000 + 4000 / r, z = v.z;
+    const credit = x => x <= 10000 ? 0.4 * x : x <= 15000 ? 4000 : Math.max(0, 4000 - r * (x - 15000));
+    const X = x => 34 + x / 57000 * 306, Y = x => 185 - x / 57000 * 170;
+    axes(s, 185, 'Earnings (£000)', 'Take-home (£000)'); ticks(s, X, Y, [0, 10000, 20000, 30000, 40000, 50000], [20000, 40000], x => x / 1000, x => x / 1000);
+    line(s, X(0), Y(0), X(55000), Y(55000), 'mark');
+    curve(s, [0, 10000, 15000, end, 55000].sort((a, b) => a - b).map(x => [X(x), Y(x + credit(x))]), 'est');
+    for (const x of [10000, 15000, end]) line(s, X(x), Y(x + credit(x)), X(x), 185, 'rule');
+    line(s, X(z), Y(z + credit(z)), X(z), 185, 'rule'); dot(s, X(z), Y(z + credit(z)));
+    legend(s, 227, [['mark', 'No credit'], ['est', 'With credit']]);
+    const [region, keep, sub, inc, total] = z < 10000 ? ['Phase-in', 1.4, 'more work', 'less work', 'ambiguous'] : z < 15000 ? ['Plateau', 1, 'none', 'less work', 'fall']
+      : z < end ? ['Phase-out', 1 - r, 'less work', 'less work', 'fall'] : ['Beyond the cut-off', 1, 'only if they cut hours to claim', '', 'fall or no change'];
+    say([['Region', region, true], ['Credit', '£' + Math.round(credit(z)).toLocaleString('en-GB')], ['Kept from the next £1', '£' + keep.toFixed(2)], ['Substitution effect', sub], ...(inc ? [['Income effect', inc]] : []), ['Hours', total, true], ['Credit is gone at', '£' + Math.round(end).toLocaleString('en-GB')]]);
+  });
+
+  widget('controls', 'Play: which control group?', 'Eissa and Liebman’s estimates of the effect on participation, with confidence intervals. Blue compares with women without children, orange with better-educated mothers.', {
+    height: 215, controls: [{ id: 'z', label: 'Interval width (standard errors)', min: 1, max: 2.6, step: 0.02, value: 1.96 }, { id: 'm', label: 'Show only the mothers-as-control rows', check: true }],
+    buttons: [['90%', { z: 1.64 }], ['95%', { z: 1.96 }], ['99%', { z: 2.58 }]],
+  }, (v, s, say) => {
+    const rows = [['All, vs no kids', 2.4, 0.6, 0], ['< high school, vs no kids', 4.1, 1.9, 0], ['< high school, vs mothers', 0.9, 1.5, 1], ['High school, vs no kids', 2.5, 0.9, 0], ['High school, vs mothers', 1.4, 1.1, 1]].filter(r => !v.m || r[3]);
+    const X = x => 160 + (x + 3) / 13 * 190;
+    for (const x of [-2, 0, 2, 4, 6, 8]) { line(s, X(x), 8, X(x), 180, x ? 'axis' : 'mark'); text(s, X(x), 194, fix(x), 'mut', 'middle'); }
+    rows.forEach(([name, b, se, m], i) => {
+      const y = 24 + i * 34, cls = m ? 'est' : 'trt';
+      text(s, 0, y + 4, name); line(s, X(b - v.z * se), y, X(b + v.z * se), y, cls); dot(s, X(b), y); text(s, X(b), y - 7, fix(b, 1), 'mut', 'middle');
+    });
+    text(s, 350, 209, 'Percentage points', 'mut', 'end');
+    const clear = rows.filter(([, b, se]) => b - v.z * se > 0).length;
+    say([['Intervals that exclude zero', clear + ' of ' + rows.length, true]]);
+  });
+
+  widget('7.3', 'Play: points or percentages?', 'The defaults are the raw participation figures in the table above. Eissa’s own percentage-growth figure (12.3%) differs slightly from the one worked out here.', {
+    height: 0, controls: [{ id: 'a', label: 'Treated before (%)', number: true, value: 46.4 }, { id: 'b', label: 'Treated after (%)', number: true, value: 55.4 }, { id: 'c', label: 'Control before (%)', number: true, value: 68.7 }, { id: 'd', label: 'Control after (%)', number: true, value: 74 }],
+    buttons: [['Eissa', { a: 46.4, b: 55.4, c: 68.7, d: 74 }], ['Self-test numbers', { a: 50, b: 56, c: 80, d: 84 }]],
+  }, (v, s, say) => {
+    if (![v.a, v.b, v.c, v.d].every(x => x > 0)) return say([['Enter', 'four positive numbers']]);
+    const pp = (v.b - v.a) - (v.d - v.c), rel = v.b / v.a - v.d / v.c;
+    say([['DiD, equal growth in points', fix(pp, 1) + ' pp', true], ['DiD, equal percentage growth', fix(rel * 100, 1) + '%', true], ['The same, in points on the treated base', fix(rel * v.a, 1) + ' pp']]);
+  });
+  }
 })();
