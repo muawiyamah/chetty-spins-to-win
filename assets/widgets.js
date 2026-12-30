@@ -40,7 +40,7 @@
     const row = el('div', 'buttons');
     const add = (name, fn) => { const b = el('button', '', name); b.type = 'button'; b.addEventListener('click', fn); row.append(b); };
     for (const [name, fn] of buttons) add(name, () => typeof fn === 'function' ? (fn(state), update()) : set(fn));
-    add('Reset', () => set(Object.fromEntries(controls.map(c => [c.id, c.check ? false : c.value]))));
+    add('Reset', () => (state.panel = 0, set(Object.fromEntries(controls.map(c => [c.id, c.check ? false : c.value])))));
     if (svg) box.append(svg);
     box.append(out, panel, row);
     place(where, box);
@@ -70,6 +70,9 @@
     return { D, AC, MC, qm, qe, cde, mandate, pm: D(qm), pe: D(qe), egh: cde - mandate, kind: b > 0 ? 'Adverse' : b < 0 ? 'Advantageous' : 'None' };
   }
 
+  // Each topic page draws only its own figures
+  const topic = +(document.querySelector('header h1').textContent.match(/Topic (\d+)/) || [])[1];
+  if (topic === 4) {
   // 1. The selection diagram
   widget('diagram', 'Play: the selection diagram', 'Demand, average cost (AC) and marginal cost (MC) as straight lines. Start from either panel in the note, then move the lines.', {
     height: 250,
@@ -214,4 +217,141 @@
     steps.forEach((x, i) => { const h = x / top * 100; rect(s, 20 + i * 48, 120 - h, 30, h, 'fill-est'); text(s, 35 + i * 48, 116 - h, fix(x, 1), '', 'middle'); text(s, 35 + i * 48, 134, 'Rise ' + (i + 1), 'mut', 'middle'); });
     say([['Starting from a £10 rise, the total ends up', v.r < 1 ? gbp(10 / (1 - v.r)) : 'growing without limit'], ['The market', v.r < 1 ? 'settles (AC flatter than demand)' : v.r > 1.001 ? 'collapses (AC steeper than demand)' : 'never settles', true]]);
   });
+  }
+
+  const dot = (s, x, y, label, cls = '') => { s.append(sv('circle', { cx: x, cy: y, r: 3.5, class: 'pt' })); if (label) text(s, x + 5, y - 6, label, cls); };
+  const axes = (s, bottom, xName, yName) => { line(s, 34, bottom, 340, bottom, 'axis'); line(s, 34, 10, 34, bottom, 'axis'); text(s, 38, 14, yName, 'mut'); text(s, 340, bottom + 26, xName, 'mut', 'end'); };
+  const curve = (s, pts, cls) => pts.slice(1).forEach((p, i) => line(s, pts[i][0], pts[i][1], p[0], p[1], cls));
+  const pct = v => fix(v * 100, 0) + '%';
+
+  if (topic === 3) {
+  widget('baily', 'Play: the Baily–Chetty diagram', 'Gruber’s line for the consumption drop, 0.24 − 0.28r, against a flat moral hazard cost. Change how much people mind risk and how strongly they respond.', {
+    height: 235,
+    controls: [{ id: 'r', label: 'Replacement rate today (%)', min: 0, max: 85, value: 50 }, { id: 'g', label: 'Risk aversion (γ)', min: 1, max: 10, step: 0.5, value: 5 },
+      { id: 'e', label: 'Elasticity (ε)', min: 0.1, max: 1.5, step: 0.05, value: 0.5 }, { id: 'u', label: 'Count lost taxes: use ε/π with 7.6% unemployment', check: true }],
+  }, (v, s, say) => {
+    const cost = v.u ? v.e / 0.924 : v.e, MB = r => v.g * (0.24 - 0.28 * r), best = Math.max(0, (0.24 - cost / v.g) / 0.28);
+    const top = Math.max(MB(0), cost) * 1.12, X = r => 34 + r / 0.857 * 306, Y = y => 195 - y / top * 175, r = v.r / 100;
+    axes(s, 195, 'Replacement rate', 'Value or cost of £1 moved');
+    line(s, X(0), Y(MB(0)), X(0.857), Y(MB(0.857)), 'trt'); line(s, 34, Y(cost), 340, Y(cost), 'est');
+    line(s, X(r), Y(MB(r)), X(r), 195, 'rule'); dot(s, X(r), Y(MB(r))); text(s, X(r), 208, 'today', 'mut', 'middle');
+    if (best > 0) { dot(s, X(best), Y(cost), 'r*'); }
+    legend(s, 231, [['trt', 'Insurance value (MB)'], ['est', 'Moral hazard cost (MC)']]);
+    say([['Consumption drop today', pct(0.24 - 0.28 * r)], ['Insurance value of the last £1', gbp(MB(r))], ['Moral hazard cost of the last £1', gbp(cost)],
+      ['So benefits should', Math.abs(MB(r) - cost) < 0.005 ? 'stay put' : MB(r) > cost ? 'rise' : 'fall', true], ['Best replacement rate (r*)', best > 0 ? pct(best) : '0%: even the first £1 costs more than it is worth', true]]);
+  });
+
+  widget('4.2', 'Play: why insurance has value', 'Move money from the employed state to the unemployed state and compare what a pound is worth in each. Pay when employed is 100; each state is equally likely here.', {
+    height: 210, controls: [{ id: 'u', label: 'Consumption when unemployed', min: 40, max: 100, value: 80 }, { id: 'g', label: 'Risk aversion (γ)', min: 0, max: 5, step: 0.5, value: 2 }],
+  }, (v, s, say) => {
+    const util = c => Math.abs(v.g - 1) < 1e-9 ? Math.log(c) : c ** (1 - v.g) / (1 - v.g), lo = util(40), hi = util(110);
+    const X = c => 34 + (c - 40) / 70 * 306, Y = c => 180 - (util(c) - lo) / (hi - lo) * 160;
+    axes(s, 180, 'Consumption', 'Utility');
+    curve(s, Array.from({ length: 36 }, (_, i) => [X(40 + 2 * i), Y(40 + 2 * i)]), 'trt');
+    for (const [c, name] of [[v.u, 'unemployed'], [100, 'employed']]) { line(s, X(c), Y(c), X(c), 180, 'rule'); dot(s, X(c), Y(c)); if (name === 'employed' || v.u <= 82) text(s, X(c), 194, name, 'mut', 'middle'); }
+    const ratio = (100 / v.u) ** v.g;
+    say([['£1 is worth, relative to when employed', fix(ratio) + ' times'], ['Extra value (exact)', gbp(ratio - 1)], ['Approximation γ × Δc/c', gbp(v.g * (100 - v.u) / 100)],
+      ['Full insurance would', v.u === 100 ? 'change nothing: already there' : v.g === 0 ? 'add nothing: no risk aversion' : 'raise welfare, if effort did not change', true]]);
+  });
+
+  widget('7.1', 'Play: who should get more?', 'Compare two groups: insurance value per unit of moral hazard cost. Starts at the practice example, with γ the same for both.', {
+    height: 120, controls: [{ id: 'd1', label: 'Short-term: consumption drop (%)', min: 1, max: 20, value: 6 }, { id: 'c1', label: 'Short-term: cost', min: 0.1, max: 1.2, step: 0.05, value: 0.6 },
+      { id: 'd2', label: 'Long-term: consumption drop (%)', min: 1, max: 20, value: 9 }, { id: 'c2', label: 'Long-term: cost', min: 0.1, max: 1.2, step: 0.05, value: 0.45 }],
+  }, (v, s, say) => {
+    const a = v.d1 / 100 / v.c1, b = v.d2 / 100 / v.c2, top = Math.max(a, b);
+    [['Short-term', a, 'fill-trt'], ['Long-term', b, 'fill-est']].forEach(([name, x, cls], i) => { const y = 20 + i * 50; text(s, 8, y, name, 'mut'); rect(s, 8, y + 7, x / top * 300, 20, cls); text(s, 14 + x / top * 300, y + 22, fix(x, 2)); });
+    say([['Long-term ÷ short-term', fix(b / a) + ' times'], ['Pay relatively more to', Math.abs(a - b) < 0.0005 ? 'neither' : b > a ? 'the long-term unemployed' : 'the short-term unemployed', true]]);
+  });
+
+  widget('8.2', 'Play: the simulated instrument', 'Two states with the identical law: low earners get 50%, high earners 30%. Change who loses their job in each.', {
+    height: 130, controls: [{ id: 'a', label: 'State A: low earners among the unemployed (%)', min: 0, max: 100, step: 5, value: 80 }, { id: 'b', label: 'State B: low earners among the unemployed (%)', min: 0, max: 100, step: 5, value: 20 }],
+  }, (v, s, say) => {
+    const rate = q => 30 + 20 * q / 100, national = (v.a + v.b) / 2;
+    [['A raw average', rate(v.a), 'fill-trt'], ['B raw average', rate(v.b), 'fill-trt'], ['A simulated', rate(national), 'fill-est'], ['B simulated', rate(national), 'fill-est']].forEach(([name, x, cls], i) => {
+      const y = 6 + i * 31; text(s, 8, y + 15, name, 'mut'); rect(s, 92, y, x * 4.4, 22, cls); text(s, 98 + x * 4.4, y + 15, fix(x, 1) + '%'); });
+    say([['Gap in raw averages', fix(rate(v.a) - rate(v.b), 1) + ' points'], ['Gap after simulating', '0 points: the laws are the same', true]]);
+  });
+
+  widget('9.1', 'Play: when benefits run out', 'A stylised sketch of the German exit rates, not the study’s data. Move the month benefits end and watch the jump move with the rule.', {
+    height: 185, controls: [{ id: 'm', label: 'Benefits run out at month', min: 6, max: 22, value: 12 }],
+  }, (v, s, say) => {
+    const base = m => 4 + 8 * Math.exp(-(m - 1) / 6), h = m => base(m) + (m === v.m ? 3 : m === v.m - 1 || m === v.m + 1 ? 0.8 : 0);
+    const X = m => 34 + (m - 1) / 23 * 306, Y = y => 155 - y / 14 * 135;
+    axes(s, 155, 'Months unemployed', 'Monthly exit rate');
+    curve(s, Array.from({ length: 24 }, (_, i) => [X(i + 1), Y(h(i + 1))]), 'trt');
+    line(s, X(v.m), Y(h(v.m)), X(v.m), 155, 'rule'); text(s, X(v.m), 169, String(v.m), '', 'middle'); text(s, X(1), 169, '1', 'mut', 'middle'); text(s, X(24), 169, '24', 'mut', 'middle');
+    say([['Jump at month ' + v.m, 'the response to the rule'], ['Falls back afterwards', 'most had no job within reach', true]]);
+  });
+  }
+
+  if (topic === 5) {
+  widget('panels', 'Play: four pictures to know', 'Pick a panel. A and B are schematics; C and D use the note’s rounded numbers.', {
+    height: 215, controls: [{ id: 'k', label: 'Panel B: how much steeper', min: 0, max: 10, value: 5 }],
+    buttons: ['A', 'B', 'C', 'D'].map((n, i) => ['Panel ' + n, st => { st.panel = i; }]),
+  }, (v, s, say, st) => {
+    const p = st.panel || 0;
+    if (p === 0) {
+      axes(s, 170, '', 'Saving after a job switch');
+      [['Employer adds', 60, 'fill-trt'], ['Total: active', 0, 'grey'], ['Total: passive', 60, 'fill-est']].forEach(([n, h, cls], i) => { const x = 60 + i * 100; rect(s, x, 170 - Math.max(h, 2) * 2, 50, Math.max(h, 2) * 2, cls); text(s, x + 25, 186, n, 'mut', 'middle'); });
+      return say([['A', 'the jump in employer saving is mechanical'], ['The result', 'what total saving does', true]]);
+    }
+    if (p === 1) {
+      const X = a => 34 + (a - 56) / 14 * 306, Y = y => 180 - y * 1.5, old = a => 30 + (a - 56) * 4.5, neu = a => old(a) + (a - 63) * v.k * 0.45;
+      axes(s, 180, 'Retirement age', 'Lifetime pension value'); line(s, X(56), Y(old(56)), X(70), Y(old(70)), 'ctl'); line(s, X(56), Y(neu(56)), X(70), Y(neu(70)), 'est'); dot(s, X(63), Y(old(63)));
+      text(s, X(63), 194, 'pivot age', 'mut', 'middle'); legend(s, 211, [['ctl', 'Before'], ['est', 'Steeper']]);
+      return say([['Retire before the pivot', v.k ? 'lose' : 'no change'], ['Retire after it', v.k ? 'gain' : 'no change'], ['Average generosity', 'unchanged', true]]);
+    }
+    if (p === 2) {
+      axes(s, 170, 'Retirement age', 'Consumption (normal = 100)');
+      [['56–60', 95], ['61–63', 103], ['64–65', 100], ['66–69', 115]].forEach(([n, c], i) => { const x = 55 + i * 72, h = c * 1.2; rect(s, x, 170 - h, 46, h, i === 2 ? 'grey' : 'fill-trt'); text(s, x + 23, 164 - h, i === 3 ? '110–120' : String(c), '', 'middle'); text(s, x + 23, 184, n, 'mut', 'middle'); });
+      return say([['Overall', 'later retirees consume more'], ['61–65', 'no upward gradient', true]]);
+    }
+    axes(s, 170, 'Steepen at age', 'Per krona moved (levels, γ = 4)');
+    const Y = y => 170 - y * 185;
+    [['60', 0.34], ['63', 0.28], ['65', 0.76]].forEach(([n, c], i) => { const x = 70 + i * 95; rect(s, x, Y(c), 50, c * 185, 'fill-est'); text(s, x + 25, Y(c) - 4, fix(c), '', 'middle'); text(s, x + 25, 184, n, 'mut', 'middle'); });
+    line(s, 34, Y(0.15), 340, Y(0.15), 'mark dash'); text(s, 340, Y(0.15) - 4, 'gain 0.15', '', 'end');
+    say([['Cost above gain', 'at all three ages'], ['Smallest gap', 'at 63', true]]);
+  });
+
+  widget('5.2', 'Play: one job switch', 'The new employer pays in more. Choose how many people are passive, and what passive savers do with the lower take-home pay.', {
+    height: 115, controls: [{ id: 'd', label: 'Rise in employer contribution (% of pay)', min: 1, max: 10, value: 2 }, { id: 'p', label: 'Passive savers (%)', min: 0, max: 100, step: 5, value: 85 },
+      { id: 'c', label: 'Passive savers who cut spending (%)', min: 0, max: 100, step: 1, value: 82 }],
+  }, (v, s, say) => {
+    const pension = v.d * v.p / 100, total = pension * v.c / 100;
+    [['Employer adds', v.d, 'fill-trt'], ['Pension saving up', pension, 'fill-trt'], ['Total saving up', total, 'fill-est']].forEach(([n, x, cls], i) => { const y = 8 + i * 36; text(s, 8, y + 16, n, 'mut'); rect(s, 112, y, x / v.d * 200, 24, cls); text(s, 118 + x / v.d * 200, y + 16, fix(x, 1)); });
+    say([['Pass-through to pension saving', pct(pension / v.d)], ['Pass-through to total saving', pct(total / v.d), true], ['Crowd-out', pct(1 - total / v.d)]]);
+  });
+
+  widget('5.5', 'Play: what a subsidy buys', '100 people each save £100 a year in a pension. Each active saver moves another £100 across from the bank.', {
+    height: 0, controls: [{ id: 's', label: 'Subsidy per £100 saved (£)', min: 0, max: 40, value: 10 }, { id: 'a', label: 'Active savers out of 100', min: 0, max: 100, value: 15 }],
+  }, (v, s, say) => {
+    const moved = v.s ? v.a * 100 : 0, into = 10000 + moved, cost = into * v.s / 100;
+    say([['Money going into pensions', gbp(into, 0)], ['Change in bank saving', gbp(-moved, 0)], ['New saving in total', '£0', true], ['Cost to the government', gbp(cost, 0)], ['Of which paid to people who did nothing different', gbp((100 - (v.s ? v.a : 0)) * v.s, 0), true]]);
+  });
+
+  widget('8.7', 'Play: steepen or not?', 'The smoothing cost of moving 1 krona to later retirees (K Table 2, at γ = 4, rescaled) against the fiscal gain.', {
+    height: 120, controls: [{ id: 'age', label: 'Steepen at age: 1 = 60, 2 = 63, 3 = 65', min: 1, max: 3, value: 2 }, { id: 'g', label: 'Risk aversion (γ)', min: 0.5, max: 6, step: 0.5, value: 4 },
+      { id: 'f', label: 'Fiscal gain', min: 0.05, max: 0.4, step: 0.01, value: 0.15 }, { id: 'd', label: 'Measure by drops (insurance only)', check: true }],
+  }, (v, s, say) => {
+    const i = v.age - 1, cost = (v.d ? [0.21, 0.12, 0.14] : [0.34, 0.28, 0.76])[i] * v.g / 4, top = Math.max(cost, v.f);
+    [['Smoothing cost', cost, 'fill-est'], ['Fiscal gain', v.f, 'fill-trt']].forEach(([n, x, cls], k) => { const y = 20 + k * 50; text(s, 8, y, n, 'mut'); rect(s, 8, y + 7, x / top * 300, 20, cls); text(s, 14 + x / top * 300, y + 22, fix(x)); });
+    say([['Age', ['60', '63', '65'][i]], ['Net gain per krona', fix(v.f - cost)], ['Steepen?', v.f - cost > 0.005 ? 'yes' : v.f - cost < -0.005 ? 'no' : 'break-even', true]]);
+  });
+
+  widget('9.2', 'Play: progressive over a lifetime?', 'Both pay 10% of earnings for 40 years. The low earner earns 20 with a pension of 10; the high earner earns 50 with a pension of 14.', {
+    height: 0, controls: [{ id: 'a', label: 'Pension age', min: 62, max: 72, value: 67 }, { id: 'l', label: 'Low earner dies at', min: 72, max: 95, value: 75 }, { id: 'h', label: 'High earner dies at', min: 72, max: 95, value: 87 }],
+  }, (v, s, say) => {
+    const low = 10 * Math.max(0, v.l - v.a) / 80, high = 14 * Math.max(0, v.h - v.a) / 200;
+    say([['Pension ÷ earnings: low, high', '50%, 28%'], ['Years drawing: low, high', `${Math.max(0, v.l - v.a)}, ${Math.max(0, v.h - v.a)}`], ['Received ÷ paid in: low earner', fix(low)], ['Received ÷ paid in: high earner', fix(high)],
+      ['Over a lifetime the system is', Math.abs(low - high) < 0.005 ? 'neutral' : low > high ? 'progressive' : 'regressive', true]]);
+  });
+
+  widget('10.2', 'Play: the pay-as-you-go budget', 'Contribution rate = pension relative to wages × retirees per worker.', {
+    height: 70, controls: [{ id: 'r', label: 'Average pension (% of average wage)', min: 10, max: 80, value: 40 }, { id: 'd', label: 'Retirees per 100 workers', min: 10, max: 60, value: 20 }],
+  }, (v, s, say) => {
+    const t = v.r * v.d / 100;
+    rect(s, 8, 24, 344, 26, 'grey'); rect(s, 8, 24, 3.44 * t, 26, 'fill-est'); text(s, 8, 16, 'Share of wages paid in: ' + fix(t, 1) + '%');
+    say([['Contribution rate needed (t)', fix(t, 1) + '%', true], ['To hold t at 8%, pensions must be', fix(800 / v.d, 1) + '% of wages'], ['To hold t at 8%, retirees per 100 workers', fix(800 / v.r, 1)]]);
+  });
+  }
 })();

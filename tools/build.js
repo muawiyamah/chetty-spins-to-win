@@ -7,16 +7,9 @@ const katex = require('@vscode/markdown-it-katex');
 const md = require('markdown-it')({ html: false, linkify: false }).use(katex.default || katex);
 const esc = md.utils.escapeHtml;
 
-let src = fs.readFileSync(path.join(root, 'PP410_L04_Health-Insurance.md'), 'utf8').replace(/\r\n/g, '\n');
-src = src.replace(/^---\n[\s\S]*?\n---\n/, '');
-// Pictures referred to in the note are drawn as interactive figures instead
-const FIGURES = { 'EFC-diagrams': 'diagram', 'five-person-market': 'market', 'moral-hazard': 'hazard', 'who-is-covered': 'covered', 'spiral': 'spiral' };
-const embeds = [];
-src = src.replace(/!\[\[PP410_L04_([^\]]+)\.png\]\]/g, (_, f) => { embeds.push(FIGURES[f]); return `\nFIGURE-${embeds.length - 1}\n`; });
-src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
-
-const introEnd = src.indexOf('\n## ');   // only the opening box: elsewhere it would break $$ maths
-src = src.slice(0, introEnd).replace(/^(> .*)(?=\n> )/gm, '$1  ') + src.slice(introEnd);
+// Pictures referred to in the notes are drawn as interactive figures instead
+const FIGURES = { 'EFC-diagrams': 'diagram', 'five-person-market': 'market', 'moral-hazard': 'hazard', 'who-is-covered': 'covered', 'spiral': 'spiral',
+  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels' };
 
 // Obsidian callouts ("> [!question]- title") become collapsible boxes
 function render(text) {
@@ -32,20 +25,22 @@ function render(text) {
   }
   flush(); return out;
 }
-let html = render(src);
-html = html.replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => `<div data-widget="${embeds[i]}"></div>`);
-html = html.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, '<pre class="mermaid">$1</pre>');
-html = html.replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
-const toc = [];
-html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => {
-  const id = 's' + (toc.length + 1); toc.push(`<li><a href="#${id}">${t}</a></li>`);
-  return `<h2 id="${id}">${t}</h2>`;
-});
-html = html.replace(/<h1>[\s\S]*?<\/h1>/, '');
+function note(file) {
+  let src = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '');
+  const embeds = [];
+  src = src.replace(/!\[\[PP410_L\d+_([^\]]+)\.png\]\]/g, (_, f) => { if (!FIGURES[f]) throw new Error('No figure for ' + f); embeds.push(FIGURES[f]); return `\nFIGURE-${embeds.length - 1}\n`; });
+  src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
+  const introEnd = src.indexOf('\n## ');   // only the opening box: elsewhere it would break $$ maths
+  src = src.slice(0, introEnd).replace(/^(> .*)(?=\n> )/gm, '$1  ') + src.slice(introEnd);
+  let n = 0;
+  return render(src).replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => `<div data-widget="${embeds[i]}"></div>`)
+    .replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
+    .replace(/<h2>/g, () => `<h2 id="s${++n}">`).replace(/<h1>[\s\S]*?<\/h1>/, '');
+}
 
 const TOPICS = [[2, 'Externalities, Public Goods & Internalities'], [3, 'Unemployment Insurance'], [4, 'Health Insurance'],
   [5, 'Social Security'], [9, 'Tax Design']];
-const READY = 4;
+const NOTES = { 3: 'PP410_L03_Unemployment-Insurance.md', 4: 'PP410_L04_Health-Insurance.md', 5: 'PP410_L05_Social-Security.md' };
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
 function page(file, tabTitle, heading, sub, body, scripts = '') {
@@ -69,12 +64,12 @@ ${scripts}<script src="assets/page.js"></script>
 `);
 }
 
-const cards = TOPICS.map(([n, t]) => `<a class="card${n === READY ? '' : ' soon'}" href="topic-${n}.html"><span>Topic ${n}</span><strong>${esc(t)}</strong><small>${n === READY ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
+const cards = TOPICS.map(([n, t]) => `<a class="card${NOTES[n] ? '' : ' soon'}" href="topic-${n}.html"><span>Topic ${n}</span><strong>${esc(t)}</strong><small>${NOTES[n] ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
 page('index.html', 'PP410 study notes', 'Study notes', 'PP410', `<div class="tabs"><a class="on" href="index.html">Topics</a><a href="exam-strategy.html">Exam strategy</a></div>\n<div class="cards">\n${cards}\n</div>`);
 
 for (const [n, t] of TOPICS) {
   const heading = `Topic ${n}: ${t}`;
-  if (n === READY) page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', html, '<script src="assets/widgets.js"></script>\n');
+  if (NOTES[n]) page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', note(NOTES[n]), '<script src="assets/widgets.js"></script>\n');
   else page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
 }
 
