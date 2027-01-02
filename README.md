@@ -15,3 +15,5 @@
 [Practice questions: Section A](PP410_Practice_Section_A.md)
 
 [Practice questions: Section B](PP410_Practice_Section_B.md)
+
+Revision (two-page summary and flashcards per lecture) is built from `PP410_L0X_Summary.md` and `PP410_L0X_Flashcards.md`. Write one card per `Q:` / `A:` pair, with a blank line between cards.

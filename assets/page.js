@@ -128,6 +128,7 @@
     list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')));
     list.append(el('li', {}, el('a', { href: 'answering-guide.html' }, 'Answering guide')));
     list.append(el('li', {}, el('a', { href: 'practice.html' }, 'Practice questions')));
+    list.append(el('li', {}, el('a', { href: 'revision.html' }, 'Revision')));
     tools.append(themeButton);
     menu.append(list, tools);
   }

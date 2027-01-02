@@ -119,3 +119,31 @@ body{position:relative}
 .tabs a{white-space:nowrap;padding:.5rem 0;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a.on{color:var(--fg);font-weight:700;border-color:var(--head)}
 .tabs.sub{margin-top:-.75rem;font-size:.9rem}
+.deck{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.flash,.deck-tools button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:.6rem;cursor:pointer}
+.flash{display:grid;min-height:11rem;padding:1rem;text-align:left;line-height:1.45;overflow-x:auto}
+.flash span{grid-area:1/1;align-self:center;min-width:0}
+.flash .back,.flash.turned .front{visibility:hidden}
+.flash.turned{border-color:var(--head)}
+.flash.turned .back{visibility:visible;animation:flip .25s ease-out}
+@keyframes flip{from{transform:rotateX(70deg);opacity:0}}
+.deck-tools{display:flex;gap:.75rem}
+.deck-tools button{padding:.35rem .9rem}
+.hint{color:var(--mut);font-size:.9rem}
+@media print{
+  @page{size:A4;margin:11mm}
+  :root,:root[data-theme]{--fg:#000;--mut:#333;--line:#bbb;--head:#1c5c3a}
+  html,body{background:#fff!important;color:#000}
+  .seal,.tabs,.disclaimer,#menu{display:none!important}
+  .summary{font-size:9.8pt;line-height:1.38}
+  .fold::after{display:none}
+  .summary th,.summary td{padding:1.5pt 8pt 1.5pt 0}
+  body:has(.summary) header{padding:0;margin:0 0 4pt}
+  body:has(.summary) header h1{font-size:14pt;margin:0}
+  body:has(.summary) header p{margin:0;font-size:8pt}
+  body:has(.summary) main{max-width:none;margin:0;padding:0}
+  main .summary h2{font-size:11.5pt;margin:8pt 0 2pt;padding:0;border:0;break-after:avoid}
+  .summary p,.summary ul,.summary ol,.summary table{margin:2pt 0}
+  .summary li{margin:0}
+  .summary .katex-display{margin:3pt 0}
+}

@@ -68,7 +68,7 @@ ${scripts}<script src="assets/page.js"></script>
 `);
 }
 
-const TABS = [['index.html', 'Topics'], ['exam-strategy.html', 'Exam strategy'], ['answering-guide.html', 'Answering guide'], ['practice.html', 'Practice questions']];
+const TABS = [['index.html', 'Topics'], ['exam-strategy.html', 'Exam strategy'], ['answering-guide.html', 'Answering guide'], ['practice.html', 'Practice questions'], ['revision.html', 'Revision']];
 const tabs = on => `<div class="tabs">${TABS.map(([href, name], i) => `<a${on === i ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
 
 const ready = n => NOTES[n] || (LECTURES[n] || []).some(l => l[2]);
@@ -122,3 +122,26 @@ for (const [file, section, covers, source] of PRACTICE) {
   const sections = `<div class="tabs sub">${PRACTICE.map(([href, name]) => `<a${href === file ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
   page(file, `Practice questions, ${section} · PP410`, 'Practice questions', `PP410 · ${section}, ${covers}`, tabs(3) + sections + doc(text));
 }
+
+// Revision: a two-page summary and a flashcard deck for each consolidated note
+const REVISION = [[3, 'Unemployment Insurance', 'topic-3'], [4, 'Health Insurance', 'topic-4'], [5, 'Social Security', 'topic-5'],
+  [7, 'Labour Supply', 'lecture-7'], [8, 'Taxable Income Responses', 'lecture-8']];
+const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
+const links = (l, on, full) => `<div class="tabs sub">${[[`${full}.html`, 'Full notes'], [`summary-${l}.html`, 'Two-page summary'], [`cards-${l}.html`, 'Flashcards']]
+  .map(([href, name]) => `<a${href.startsWith(on) ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
+for (const [l, name, full] of REVISION) {
+  const pad = String(l).padStart(2, '0'), title = `Lecture ${l}: ${name}`;
+  fs.writeFileSync(path.join(root, `${full}.html`), read(`${full}.html`).replace(DISCLAIMER, () => `${DISCLAIMER}\n${links(l, full, full)}`));
+  page(`summary-${l}.html`, `${title}, summary · PP410`, title, 'PP410 · Two-page summary',
+    `${tabs(4)}\n${links(l, 'summary', full)}\n<div class="summary">${doc(read(`PP410_L${pad}_Summary.md`))}</div>`);
+  const deck = read(`PP410_L${pad}_Flashcards.md`).trim().split(/\n\n+/).map(block => {
+    const m = block.match(/^Q: (.*)\nA: ([\s\S]*)$/);
+    if (!m) throw new Error(`Bad card in L${pad}: ${block}`);
+    return `<button class="flash" type="button" aria-pressed="false"><span class="front">${md.renderInline(m[1])}</span><span class="back">${md.renderInline(m[2])}</span></button>`;
+  });
+  page(`cards-${l}.html`, `${title}, flashcards · PP410`, title, `PP410 · ${deck.length} flashcards`,
+    `${tabs(4)}\n${links(l, 'cards', full)}\n<div class="deck-tools"><button type="button" data-deck="shuffle">Shuffle</button><button type="button" data-deck="reset">Turn all to front</button></div>\n<p class="hint">Select a card to reveal the back.</p>\n<div class="deck">\n${deck.join('\n')}\n</div>`,
+    '<script src="assets/cards.js"></script>\n');
+}
+page('revision.html', 'Revision · PP410', 'Revision', 'PP410', `${tabs(4)}\n<div class="cards">\n${REVISION.map(([l, name]) =>
+  `<div class="card"><span>Lecture ${l}</span><strong>${esc(name)}</strong><small><a href="summary-${l}.html">Two-page summary</a> · <a href="cards-${l}.html">Flashcards</a></small></div>`).join('\n')}\n</div>`);
