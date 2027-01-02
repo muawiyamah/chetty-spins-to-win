@@ -50,6 +50,35 @@ $$\frac{\tau-\Delta NPV}{w}\,\varepsilon > \gamma\left[\frac{c_{late}}{c_{NRA}}-
 - US trust fund runs out in 2032, then pays 78%.
 - [Outside-lecture figures: check before quoting.]
 
+## The two insurance jobs, explained
+- **Work longevity:** illness at 55 leaves a personal account small and needing to last longer. Only a system paying more than was paid in can insure it, and tying pensions tightly to years worked weakens that.
+- **Annuities:** pooling 100 people with £100,000, half living 10 years and half 30, pays £5,000 a year against £3,333 alone. If the short-lived opt out, the pot can pay only £3,333. Gruber treats adverse selection as the classic case; the lecturer says private annuities are not that selected. Both accept that people misread annuities as a gamble.
+
+## Passive savers and defaults
+- A passive saver with 100 more contribution has 100 less take-home pay. Cutting spending raises total saving by 100; running down the bank balance leaves it unchanged. About 82% keep bank saving fixed.
+- A **default** can be switched off (libertarian paternalism); a **mandate** cannot, so it can harm someone with no other savings to run down.
+
+## Levels or drops; shocks
+- **Levels** count lifelong poverty (redistribution plus insurance); **drops** compare each group with its own past (insurance only). Choose by what tax and benefits already do.
+- Premature retirees show worsening health and more disability and unemployment benefit; at least half the consumption gap opens in this last stage. Consistent with shocks, not proof of causality.
+
+## Progressivity and demography
+- A low earner can get the better replacement rate each year yet a worse lifetime return: 1.0 against 1.4 in the worked example (death at 75 vs 87). Say longevity gaps **erode** progressivity; whether they reverse it depends on the formula.
+- Pressures: longer lives, fewer births, slower wage growth. Elderly per 100 of working age: about 13 (1950), 20 (2010), 35 projected from the mid-2030s.
+
+## Reform options
+| Lever | Who carries it, or the catch |
+|---|---|
+| Raise contributions | Workers; discourages work |
+| Steepen the profile | Early retirees, poorer and sicker; only 61–65 is close to a free lunch |
+| Raise statutory age | Those unable to work or with short lives |
+| Index below inflation | The very old, often widows |
+| Link to life expectancy | Short-lived lose most |
+| Privatise | Transition workers pay old promises |
+
+- **Disability insurance** decides how steep the profile can be: if it identifies who cannot work, pensions need not; watch for claimants switching programmes.
+- **Privatisation** may raise saving and choice, but PAYG's 2% vs shares' 7% ignores the legacy cost. Fees of 1.24% against 0.19% leave a pot two-thirds the size after 40 years.
+
 ## Exam traps
 - Higher pension saving is not higher total saving.
 - A subsidy moves only active savers, and they mostly shift money.

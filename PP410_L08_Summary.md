@@ -41,6 +41,38 @@ Income shifting to another taxed base or year; externalities; evasion fines; non
 - So: cut the rate **or** fix the base.
 - UK rates: dividends 39.35%, capital gains 24%, corporation tax 25%; savings and property to 49% from April 2027; 60% effective band at £100k. [Outside-lecture figures: check.]
 
+## ETI versus labour supply elasticity
+The ETI is at least as large, since it includes labour plus everything else. So a lower ETI in Denmark than the UK need not mean Danes' labour supply is less elastic.
+
+## Is the UK near the peak?
+| ETI | $\tau^*$ at $\alpha=2$ | Reading |
+|---|---|---|
+| 0.5 (US-like) | 50% | About at the peak |
+| 0.2 (Danish-like) | about 70% | Well below it |
+Compare the **total** wedge, not the 45% income tax rate alone. The conclusion turns on one uncertain number, so identification matters.
+
+- The Laffer rate is a **ceiling**: it puts no weight on taxpayers. Above it a cut helps them and raises revenue, so the rate is Pareto inefficient.
+- Reagan: 70% to 50% could have raised money at ETI 0.5; 50% to 28% is much harder to defend.
+
+## More on failures of sufficiency
+Shifting to another base or year, external benefits (charity) and fines all mean the ETI **overstates** the cost; non-optimisers can go either way. The result also assumes no income effects, otherwise use the compensated elasticity.
+
+## Which design to trust
+| Design | Fails when |
+|---|---|
+| Top shares, one reform | Inequality trending or reform anticipated |
+| Top shares with trends | Results depend on the trend chosen |
+| DiD by income group | Rich on a different path |
+| DiD at the same income | Few reforms allow it |
+| Bunching | People cannot fine-tune income |
+
+- **Basic tension:** big reforms overcome frictions but hit the rich as a group, leaving no good control.
+- **Micro vs macro:** small changes on a few can understate the long-run response of a whole system.
+- Why Denmark is lower: better identification **and** broad bases with third-party reporting; the authors cannot separate them.
+
+## Cut the rate, or cut the ETI?
+Close loopholes, align rates across income types, improve reporting and audits. If the response is avoidance this usually wins and can be fairer; if real, the rate matters more. Enforcement has costs and some reliefs serve a purpose. With the system fixed, the type of response does not matter to revenue; when it can be redesigned, it does.
+
 ## Exam traps
 - Reported income falling does not mean less work.
 - Laffer rate is revenue-maximising, not welfare-maximising unless $g=0$.

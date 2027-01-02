@@ -41,6 +41,37 @@ $$\gamma\,\frac{\Delta c}{c} \approx \varepsilon_{1-\pi,\,b}$$
 - UK new-style JSA: £95.55 a week (25+), up to 182 days; a December 2026 "employment insurance" proposal [outside the lectures: check].
 - Belgium: a two-year time limit from 2026 [outside: check].
 
+## The diagram
+- Vertical axis: marginal value or cost of moving £1; horizontal: replacement rate $b/w$.
+- **MB slopes down** (more generous benefit, smaller consumption drop); **MC is drawn flat**, a simplification with no good evidence on its slope. Optimum where they cross; if MB starts below MC it is zero.
+- More responsive searchers push MC up and lower $r^*$; more risk aversion or weaker self-insurance push MB up and raise it.
+
+## Why the formula is short
+A small rise in $b$ does three things: moves money to people with higher marginal utility; worsens the budget as effort falls (the **leaky bucket**); and barely changes the worker's own welfare, since she was already optimising. The same envelope logic covers saving, a partner's work or moving in with parents, provided nobody else is affected.
+- **Insurance is not redistribution.** Moving money between one person's good and bad states is efficiency; moving it between people is equity. "Undeserving" is a claim about welfare weights; "they respond strongly" is a claim about $\varepsilon$.
+
+## Identification designs
+| Design | Variation | Limit |
+|---|---|---|
+| Difference-in-differences | Change in the maximum benefit | Needs parallel trends |
+| Regression discontinuity | Longer benefits above an age cutoff | Local to the cutoff |
+| Kink | Slope changes at the benefit cap | Local to the kink |
+| Severance pay | Cash with no strings | Not a price change |
+
+- A lump-sum redundancy payment does not reward staying out, so any longer search it causes is liquidity. Both channels cost the budget, so the right side uses the whole elasticity, but large liquidity effects mean people are badly insured.
+- **Germany:** exit rates fall from about 12% a month towards 4%, jump at exhaustion (month 12 or 18), and the jump moves with the rule. It falls back afterwards, so only a minority had a job within reach.
+- **Austria:** nine extra weeks from age 40 adds a few days out of work but raises new wages, recovering some tax; the standard formula would overstate the cost.
+
+## Differentiating benefits
+- Falling profiles are usually justified by **anticipation**. Against that: savings run out, the remaining group responds less, though those who stay may also mind low consumption less.
+- If people can choose their group (timing a layoff, adjusting pay) switching adds a cost; it matters more the wider the existing gap.
+
+## Comparing systems
+UK lowest of 18 countries (about 0.1 at the average wage), US about 0.3, Sweden 50%, Germany 67% with children, Switzerland 80%. No country fully insures the average worker.
+
+## Beyond unemployment
+The same test needs a bad state, a consumption drop and a costly response: pensions (early retirement), disability (claiming), health (over-use). Limits: pensions also move money over a lifetime, illness may change the value of money, and the formula does not deal with who buys cover.
+
 ## Exam traps
 - Longer spells are not automatically waste: part is liquidity, and some gives better job matches.
 - Moral hazard limits insurance; it does not justify private provision.

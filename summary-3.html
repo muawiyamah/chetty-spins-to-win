@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lecture 3: Unemployment Insurance, summary · PP410</title>
 <script>try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
 </head><body data-topics="[[2,&quot;Externalities, Public Goods &amp; Internalities&quot;],[3,&quot;Unemployment Insurance&quot;],[4,&quot;Health Insurance&quot;],[5,&quot;Social Security&quot;],[6,&quot;Education&quot;],[9,&quot;Taxation: Labour Supply, ETI and Design (Lectures 7-9)&quot;]]">
 <canvas class="particles" aria-hidden="true"></canvas>
@@ -55,7 +54,64 @@
 <li>UK new-style JSA: £95.55 a week (25+), up to 182 days; a December 2026 &quot;employment insurance&quot; proposal [outside the lectures: check].</li>
 <li>Belgium: a two-year time limit from 2026 [outside: check].</li>
 </ul>
-<h2 id="s7">Exam traps</h2>
+<h2 id="s7">The diagram</h2>
+<ul>
+<li>Vertical axis: marginal value or cost of moving £1; horizontal: replacement rate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi mathvariant="normal">/</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">b/w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span>.</li>
+<li><strong>MB slopes down</strong> (more generous benefit, smaller consumption drop); <strong>MC is drawn flat</strong>, a simplification with no good evidence on its slope. Optimum where they cross; if MB starts below MC it is zero.</li>
+<li>More responsive searchers push MC up and lower <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">r^*</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span>; more risk aversion or weaker self-insurance push MB up and raise it.</li>
+</ul>
+<h2 id="s8">Why the formula is short</h2>
+<p>A small rise in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> does three things: moves money to people with higher marginal utility; worsens the budget as effort falls (the <strong>leaky bucket</strong>); and barely changes the worker's own welfare, since she was already optimising. The same envelope logic covers saving, a partner's work or moving in with parents, provided nobody else is affected.</p>
+<ul>
+<li><strong>Insurance is not redistribution.</strong> Moving money between one person's good and bad states is efficiency; moving it between people is equity. &quot;Undeserving&quot; is a claim about welfare weights; &quot;they respond strongly&quot; is a claim about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span>.</li>
+</ul>
+<h2 id="s9">Identification designs</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Variation</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Difference-in-differences</td>
+<td>Change in the maximum benefit</td>
+<td>Needs parallel trends</td>
+</tr>
+<tr>
+<td>Regression discontinuity</td>
+<td>Longer benefits above an age cutoff</td>
+<td>Local to the cutoff</td>
+</tr>
+<tr>
+<td>Kink</td>
+<td>Slope changes at the benefit cap</td>
+<td>Local to the kink</td>
+</tr>
+<tr>
+<td>Severance pay</td>
+<td>Cash with no strings</td>
+<td>Not a price change</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A lump-sum redundancy payment does not reward staying out, so any longer search it causes is liquidity. Both channels cost the budget, so the right side uses the whole elasticity, but large liquidity effects mean people are badly insured.</li>
+<li><strong>Germany:</strong> exit rates fall from about 12% a month towards 4%, jump at exhaustion (month 12 or 18), and the jump moves with the rule. It falls back afterwards, so only a minority had a job within reach.</li>
+<li><strong>Austria:</strong> nine extra weeks from age 40 adds a few days out of work but raises new wages, recovering some tax; the standard formula would overstate the cost.</li>
+</ul>
+<h2 id="s10">Differentiating benefits</h2>
+<ul>
+<li>Falling profiles are usually justified by <strong>anticipation</strong>. Against that: savings run out, the remaining group responds less, though those who stay may also mind low consumption less.</li>
+<li>If people can choose their group (timing a layoff, adjusting pay) switching adds a cost; it matters more the wider the existing gap.</li>
+</ul>
+<h2 id="s11">Comparing systems</h2>
+<p>UK lowest of 18 countries (about 0.1 at the average wage), US about 0.3, Sweden 50%, Germany 67% with children, Switzerland 80%. No country fully insures the average worker.</p>
+<h2 id="s12">Beyond unemployment</h2>
+<p>The same test needs a bad state, a consumption drop and a costly response: pensions (early retirement), disability (claiming), health (over-use). Limits: pensions also move money over a lifetime, illness may change the value of money, and the formula does not deal with who buys cover.</p>
+<h2 id="s13">Exam traps</h2>
 <ul>
 <li>Longer spells are not automatically waste: part is liquidity, and some gives better job matches.</li>
 <li>Moral hazard limits insurance; it does not justify private provision.</li>
@@ -63,7 +119,7 @@
 <li>The consumption drop measures the value of <em>more</em> insurance; a small drop may reflect private saving or family support.</li>
 <li>A local estimate cannot price a large reform.</li>
 </ul>
-<h2 id="s8">Answer shape</h2>
+<h2 id="s14">Answer shape</h2>
 <p>State the trade-off, write the condition and define both sides, give one estimate for each, say which way it points, then name the assumption most likely to fail.</p>
 </div>
 </main>

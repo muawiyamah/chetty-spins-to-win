@@ -53,7 +53,6 @@ function page(file, tabTitle, heading, sub, body, scripts = '') {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(tabTitle)}</title>
 <script>try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
 </head><body data-topics="${esc(JSON.stringify(TOPICS))}">
 <canvas class="particles" aria-hidden="true"></canvas>

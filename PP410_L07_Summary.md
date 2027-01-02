@@ -47,6 +47,32 @@ Participation rises for single adults; second earners may leave. The phase-out c
 - UK £100k childcare cliff.
 - [Outside-lecture figures: check before quoting.]
 
+## Why waste rises faster than the rate
+A lost hour produced $w$ but the worker needed only $(1-\tau)w$, so society loses $\tau w$. A higher tax makes the triangle taller **and** wider: doubling a small tax roughly quadruples the loss. The extra waste equals the revenue lost through behaviour, which is why the elasticity limits tax rates.
+
+## Two decisions, two tax rates
+- **One more hour** depends on the marginal rate; **taking a job** on the participation tax rate. A 20% marginal rate can sit beside a large benefit lost on the first day.
+- **Means-testing traps:** €1,000 out of work withdrawn euro for euro leaves the first €1,000 earned worth nothing. Taking support back is a tax.
+- A tax cut cannot discourage a single non-worker from entering: there are no earnings for an income effect.
+
+## Reading the credit
+- Work falls on the plateau (income effect), in the phase-out (both), just above the cut-off, possibly in the phase-in, and for second earners' participation.
+- A faster phase-out targets better but raises marginal rates; a slower one taxes more people more lightly.
+- Design faults (Gruber): marriage penalty, little for the childless (at most $664 in 2026 [outside]), complexity (about 1 in 7 eligible do not claim), nothing for those unable to work.
+
+## Doubts about the single-mother evidence
+- Mothers and childless women start at 73% and 95% participation; the control group is near a ceiling; no visible break at 1986; TRA86 changed other things.
+- **Hours puzzle:** no fall (+25 a year, s.e. 15). Possible reasons: a yearly lump sum few understand, hours badly measured, participation more responsive. Kleven argues many did not know of the credit, while losing welfare is immediate and has an income effect.
+
+## Childcare or in-work credit?
+| | Childcare subsidy | In-work credit |
+|---|---|---|
+| How | Cuts the fixed cost of work | Tops up pay |
+| Phase-out | None if universal | Always |
+| Waste | Pays for care bought anyway | Cuts hours in phase-out |
+
+Subsidise childcare if **cost** keeps parents out; top up pay if **low wages** do. Public spending that complements work may explain Scandinavia's high employment despite high tax.
+
 ## Exam traps
 - A tax cut need not raise labour supply.
 - Use $1-\tau$, not $\tau$, in elasticities.
