@@ -136,7 +136,12 @@ body{position:relative}
 .deck-tools{display:flex;gap:.75rem}
 .deck-tools button{padding:.35rem .9rem}
 .hint{color:var(--mut);font-size:.9rem}
+main p,main li{overflow-wrap:anywhere}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}
+.pills a{white-space:nowrap;padding:.25rem .8rem;font-size:.85rem;text-decoration:none;color:var(--mut);border:1px solid var(--line);border-radius:2rem}
+.pills a.on{color:var(--fg);border-color:var(--head)}
 @media print{
+  .pills{display:none!important}
   @page{size:A4;margin:11mm}
   :root,:root[data-theme]{--fg:#000;--mut:#333;--line:#bbb;--head:#1c5c3a}
   html,body{background:#fff!important;color:#000}

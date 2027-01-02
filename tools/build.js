@@ -67,25 +67,30 @@ ${scripts}<script src="assets/page.js"></script>
 `);
 }
 
-const TABS = [['index.html', 'Topics'], ['exam-strategy.html', 'Exam strategy'], ['answering-guide.html', 'Answering guide'], ['practice.html', 'Practice questions'], ['revision.html', 'Revision']];
-const tabs = on => `<div class="tabs">${TABS.map(([href, name], i) => `<a${on === i ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
+
+// Two sections, Notes and Revision, each page under one of them
+const row = (items, on, cls) => `<div class="${cls}">${items.map(([href, name]) => `<a${href === on ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
+const notesTabs = row([['index.html', 'Notes'], ['revision.html', 'Revision']], 'index.html', 'tabs');
+const revisionTabs = row([['index.html', 'Notes'], ['revision.html', 'Revision']], 'revision.html', 'tabs');
+const REVISION_TABS = [['revision.html', 'Summaries & flashcards'], ['practice.html', 'Practice questions'], ['answering-guide.html', 'Answering guide'], ['exam-strategy.html', 'Exam strategy']];
+const revision = on => `${revisionTabs}\n${row(REVISION_TABS, on, 'tabs sub')}`;
 
 const ready = n => NOTES[n] || (LECTURES[n] || []).some(l => l[2]);
 const cards = TOPICS.map(([n, t]) => `<a class="card${ready(n) ? '' : ' soon'}" href="topic-${n}.html"><span>Topic ${n}</span><strong>${esc(t)}</strong><small>${ready(n) ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
-page('index.html', 'PP410 study notes', 'Study notes', 'PP410', `${tabs(0)}\n<div class="cards">\n${cards}\n</div>`);
+page('index.html', 'PP410 study notes', 'Study notes', 'PP410', `${notesTabs}\n<div class="cards">\n${cards}\n</div>`);
 
 for (const [n, t] of TOPICS) {
   const heading = `Topic ${n}: ${t}`;
   if (LECTURES[n]) {
-    page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', `<div class="cards">\n${LECTURES[n].map(([l, name, file]) =>
+    page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', `${notesTabs}\n<div class="cards">\n${LECTURES[n].map(([l, name, file]) =>
       `<a class="card${file ? '' : ' soon'}" href="lecture-${l}.html"><span>Lecture ${l}</span><strong>${esc(name)}</strong><small>${file ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n')}\n</div>\n<p><a href="index.html">← All topics</a></p>`);
     for (const [l, name, file] of LECTURES[n]) {
       const title = `Lecture ${l}: ${name}`, back = `<p><a href="topic-${n}.html">← Topic ${n} lectures</a></p>\n`;
-      page(`lecture-${l}.html`, `${title} · PP410`, title, `PP410 · Topic ${n}`, back + (file ? note(file) : '<p class="empty">These notes are not up yet.</p>'), file ? '<script src="assets/widgets.js"></script>\n' : '');
+      page(`lecture-${l}.html`, `${title} · PP410`, title, `PP410 · Topic ${n}`, (file ? '' : notesTabs) + back + (file ? note(file) : '<p class="empty">These notes are not up yet.</p>'), file ? '<script src="assets/widgets.js"></script>\n' : '');
     }
   }
   else if (NOTES[n]) page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', note(NOTES[n]), '<script src="assets/widgets.js"></script>\n');
-  else page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
+  else page(`topic-${n}.html`, `${heading} · PP410`, heading, 'PP410', `${notesTabs}\n<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>`);
 }
 
 // Exam strategy: its own tab, built from the .md with personal to-dos and reminders left out
@@ -101,7 +106,7 @@ swap('## 5. How reliable is this?', '## 4. How reliable is this?');
 plan = plan.replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/^> \[!\w+\] (.*)$/gm, '> **$1**\n>');
 const doc = text => md.render(text).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
   .split('<h2>').map((part, i) => i ? `<h2 id="s${i}">${part}` : part).join('');
-page('exam-strategy.html', 'Exam strategy · PP410', 'Exam strategy', 'PP410', tabs(1) + doc(plan));
+page('exam-strategy.html', 'Exam strategy · PP410', 'Exam strategy', 'PP410', revision('exam-strategy.html') + doc(plan));
 
 // Answering guide: its own tab, with the change log and notes addressed to the author left out
 let guide = fs.readFileSync(path.join(root, 'PP410_Answering_Guide.md'), 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n/m, '');
@@ -112,35 +117,34 @@ edit('Tax design (Lecture 9) was not among the notes you attached, so check the 
 edit('Check your lecture notes for how far these were covered.', 'Check the lecture notes for how far these were covered.');
 guide = guide.slice(0, guide.indexOf('\n## Appendix C'))
   .replace(/\\\[([\s\S]*?)\\\]/g, (_, m) => `$$\n${m.trim()}\n$$`).replace(/\\\((.*?)\\\)/g, (_, m) => `$${m}$`);   // \[ \] and \( \) maths
-page('answering-guide.html', 'Answering guide · PP410', 'Answering guide', 'PP410', tabs(2) + doc(guide));
+page('answering-guide.html', 'Answering guide · PP410', 'Answering guide', 'PP410', revision('answering-guide.html') + doc(guide));
 
 // Practice questions: its own tab, one page per exam section
 const PRACTICE = [['practice.html', 'Section A', 'Sets 2 to 6', 'PP410_Practice_Section_A.md'], ['practice-b.html', 'Section B', 'Weeks 2 to 4', 'PP410_Practice_Section_B.md']];
 for (const [file, section, covers, source] of PRACTICE) {
   const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n/m, '');
-  const sections = `<div class="tabs sub">${PRACTICE.map(([href, name]) => `<a${href === file ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
-  page(file, `Practice questions, ${section} · PP410`, 'Practice questions', `PP410 · ${section}, ${covers}`, tabs(3) + sections + doc(text));
+  const sections = row(PRACTICE.map(([href, name]) => [href, name]), file, 'pills');
+  page(file, `Practice questions, ${section} · PP410`, 'Practice questions', `PP410 · ${section}, ${covers}`, revision('practice.html') + sections + doc(text));
 }
 
 // Revision: a two-page summary and a flashcard deck for each consolidated note
 const REVISION = [[3, 'Unemployment Insurance', 'topic-3'], [4, 'Health Insurance', 'topic-4'], [5, 'Social Security', 'topic-5'],
   [7, 'Labour Supply', 'lecture-7'], [8, 'Taxable Income Responses', 'lecture-8']];
 const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
-const links = (l, on, full) => `<div class="tabs sub">${[[`${full}.html`, 'Full notes'], [`summary-${l}.html`, 'Two-page summary'], [`cards-${l}.html`, 'Flashcards']]
-  .map(([href, name]) => `<a${href.startsWith(on) ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
+const links = (l, on, full) => row([[`${full}.html`, 'Full notes'], [`summary-${l}.html`, 'Two-page summary'], [`cards-${l}.html`, 'Flashcards']], on, 'pills');
 for (const [l, name, full] of REVISION) {
   const pad = String(l).padStart(2, '0'), title = `Lecture ${l}: ${name}`;
-  fs.writeFileSync(path.join(root, `${full}.html`), read(`${full}.html`).replace(DISCLAIMER, () => `${DISCLAIMER}\n${links(l, full, full)}`));
+  fs.writeFileSync(path.join(root, `${full}.html`), read(`${full}.html`).replace(DISCLAIMER, () => `${DISCLAIMER}\n${notesTabs}\n${links(l, `${full}.html`, full)}`));
   page(`summary-${l}.html`, `${title}, summary · PP410`, title, 'PP410 · Two-page summary',
-    `${tabs(4)}\n${links(l, 'summary', full)}\n<div class="summary">${doc(read(`PP410_L${pad}_Summary.md`))}</div>`);
+    `${revision('revision.html')}\n${links(l, `summary-${l}.html`, full)}\n<div class="summary">${doc(read(`PP410_L${pad}_Summary.md`))}</div>`);
   const deck = read(`PP410_L${pad}_Flashcards.md`).trim().split(/\n\n+/).map(block => {
     const m = block.match(/^Q: (.*)\nA: ([\s\S]*)$/);
     if (!m) throw new Error(`Bad card in L${pad}: ${block}`);
     return `<button class="flash" type="button" aria-pressed="false"><span class="front">${md.renderInline(m[1])}</span><span class="back">${md.renderInline(m[2])}</span></button>`;
   });
   page(`cards-${l}.html`, `${title}, flashcards · PP410`, title, `PP410 · ${deck.length} flashcards`,
-    `${tabs(4)}\n${links(l, 'cards', full)}\n<div class="deck-tools"><button type="button" data-deck="shuffle">Shuffle</button><button type="button" data-deck="reset">Turn all to front</button></div>\n<p class="hint">Select a card to reveal the back.</p>\n<div class="deck">\n${deck.join('\n')}\n</div>`,
+    `${revision('revision.html')}\n${links(l, `cards-${l}.html`, full)}\n<div class="deck-tools"><button type="button" data-deck="shuffle">Shuffle</button><button type="button" data-deck="reset">Turn all to front</button></div>\n<p class="hint">Select a card to reveal the back.</p>\n<div class="deck">\n${deck.join('\n')}\n</div>`,
     '<script src="assets/cards.js"></script>\n');
 }
-page('revision.html', 'Revision · PP410', 'Revision', 'PP410', `${tabs(4)}\n<div class="cards">\n${REVISION.map(([l, name]) =>
+page('revision.html', 'Revision · PP410', 'Revision', 'PP410', `${revision('revision.html')}\n<div class="cards">\n${REVISION.map(([l, name]) =>
   `<div class="card"><span>Lecture ${l}</span><strong>${esc(name)}</strong><small><a href="summary-${l}.html">Two-page summary</a> · <a href="cards-${l}.html">Flashcards</a></small></div>`).join('\n')}\n</div>`);

@@ -16,4 +16,6 @@
 
 [Practice questions: Section B](PP410_Practice_Section_B.md)
 
+The site has two sections, Notes (the full consolidated notes) and Revision (summaries and flashcards, practice questions, answering guide, exam strategy).
+
 Revision (two-page summary and flashcards per lecture) is built from `PP410_L0X_Summary.md` and `PP410_L0X_Flashcards.md`. Write one card per `Q:` / `A:` pair, with a blank line between cards.
