@@ -32,7 +32,7 @@ Participation rises for single adults; second earners may leave. The phase-out c
 ## Evidence
 **Difference-in-differences** problems: parallel trends, other shocks, changing group composition, anticipation or spillovers.
 - **Eissa (1995), TRA86:** wives at the 99th vs 75th percentile. Participation +3.7 points (s.e. 2.8), hours elasticity about 0.8; not robust.
-- **Eissa and Liebman (1996):** single mothers' participation +2.4 points (0.6); 0.9 (1.5) against childless-mother controls; no fall in hours. Triple differences help.
+- **Eissa and Liebman (1996):** single mothers' participation +2.4 points (0.6); 0.9 (1.5) for mothers without high school against better-educated mothers; no fall in hours. Triple differences help.
 - **Kleven (2020):** only the 1993 expansion shows an effect, and it coincides with welfare reform and a boom.
 
 **Magnitudes:** main earners about 0.1; second earners 0.5–1 and falling.

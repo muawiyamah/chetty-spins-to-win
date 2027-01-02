@@ -1195,7 +1195,7 @@ For questions with two data points, use the routine in section 15.
 
 > [!question]- 2023 A3. Changing demographics are the key driver of rising health *and* pension spending. True or false?
 > **False for health, broadly true for pensions.**
-> - **Health:** ageing explains about +15% of a more than five-fold rise (Newhouse). The main driver is technology.
+> - **Health:** ageing raised spending by about 15%, against a more than five-fold rise (Newhouse calls it a "tiny fraction"). The main driver is technology.
 > - Support: similar growth across countries and in HMOs; cost *per hospital day* rose, not days.
 > - **Pensions:** longer lives and fewer workers per pensioner raise spending directly (Topic 5). Retirement age and generosity matter too.
 > - **So what:** a higher retirement age helps pensions and does little for health spending growth.

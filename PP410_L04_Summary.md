@@ -38,7 +38,7 @@ Hidden action: insured people use more care because it is cheaper to them.
 Risk pooling; the tax subsidy to employer cover; the uninsured; first-dollar coverage.
 
 ## Spending growth
-Newhouse (1992): ageing explains about 15% of a more than five-fold rise. Technology is the main residual. Distinguish the **level** of spending from its **growth**.
+Newhouse (1992): ageing raised spending by about 15%, against a more than five-fold rise, a "tiny fraction" of it. Technology is the main residual. Distinguish the **level** of spending from its **growth**.
 
 ## Health inequality
 - Large gaps in life expectancy by income: 14 years in the US; over 10 in the Netherlands and Sweden.
@@ -89,4 +89,4 @@ The ACA combined community rating, a mandate and subsidies. The penalty has been
 ## Answer shape
 Draw demand, AC and MC; mark equilibrium and efficiency; shade CDE; add the policy's cost; then say what evidence would decide it.
 
-*Past papers: 2023 A1, A3, A4; 2024 B2; 2025 A3; 2026 A1, A2.*
+*Past papers: 2023 A1, A3, A4; 2024 B2; 2025 A3; 2026 A1, A2, B2.*

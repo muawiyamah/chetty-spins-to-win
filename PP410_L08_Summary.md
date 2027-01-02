@@ -8,7 +8,7 @@ Four channels: labour supply, capital responses, avoidance, evasion (**real** vs
 ## Efficiency and optimal rates
 - $dDWL = -dB = \frac{\tau}{1-\tau}\,\varepsilon\,z\,d\tau$ (envelope theorem: only the fiscal loss counts).
 - Revenue-maximising flat rate: $\tau^* = \frac{1}{1+\varepsilon}$.
-- Top rate: $\tau^* = \frac{1}{1+\alpha\varepsilon}$, where $\alpha = z/(z-\bar z)$. Lower $\alpha$ means a thicker tail: UK about 2, US 1.5, Scandinavia 3.5.
+- Top rate: $\tau^* = \frac{1}{1+\alpha\varepsilon}$, where $\alpha = z/(z-\bar z)$. Lower $\alpha$ means a thicker tail: UK about 2, US 1.8–2 (Lecture 9 slides; Saez–Slemrod–Giertz and Diamond–Saez use 1.5), Scandinavia 3.5.
 - With social weight $g$ on top earners: $\tau^* = \frac{1-g}{1-g+\alpha\varepsilon}$.
 - UK: 45% above £125,140; about 54% combined before VAT.
 

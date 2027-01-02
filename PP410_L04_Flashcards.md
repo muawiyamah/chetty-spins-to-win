@@ -41,7 +41,7 @@ Q: Gruber's four health insurance issues?
 A: Risk pooling, the tax subsidy, the uninsured, first-dollar coverage.
 
 Q: What did Newhouse (1992) find on spending growth?
-A: Ageing explains about 15% of a more than five-fold rise; technology is the main residual.
+A: Ageing raised spending by about 15%, against a more than five-fold rise (a "tiny fraction"); technology is the main residual.
 
 Q: Three explanations of the income–health gradient?
 A: Income affects health; health affects income; a third factor affects both.

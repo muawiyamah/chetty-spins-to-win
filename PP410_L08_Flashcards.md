@@ -11,7 +11,7 @@ Q: Revenue-maximising flat rate and top rate?
 A: Flat: $1/(1+\varepsilon)$. Top: $1/(1+\alpha\varepsilon)$.
 
 Q: What is $\alpha$, and typical values?
-A: Pareto parameter $z/(z-\bar z)$; lower means a thicker tail. UK about 2, US 1.5, Scandinavia 3.5.
+A: Pareto parameter $z/(z-\bar z)$; lower means a thicker tail. UK about 2, US 1.8–2 (Lecture 9 slides; SSG and Diamond–Saez use 1.5), Scandinavia 3.5.
 
 Q: Top rate with social weight $g$?
 A: $\tau^*=\frac{1-g}{1-g+\alpha\varepsilon}$.

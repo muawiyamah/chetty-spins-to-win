@@ -34,7 +34,7 @@ $$\gamma\,\frac{\Delta c}{c} \approx \varepsilon_{1-\pi,\,b}$$
 
 ## Timing and design
 - **Profile over the spell:** pay more early or later? Spinnewijn's approach compares groups by duration; only relative $\gamma$ matters. Sweden (Kolsrud et al. 2018): consumption falls further the longer the spell and moral hazard is smaller for later benefits, so pay the long-term unemployed **more**.
-- Complications: anticipation before job loss, savings running out, selection into long spells.
+- Complications: anticipation (the unemployed search less early in the spell because later benefits are generous), savings running out, selection into long spells.
 - **Recessions:** jobs are scarce, so moral hazard costs less and benefits can be more generous.
 
 ## Policy facts
@@ -74,7 +74,7 @@ The same test needs a bad state, a consumption drop and a costly response: pensi
 
 ## Exam traps
 - Longer spells are not automatically waste: part is liquidity, and some gives better job matches.
-- Moral hazard limits insurance; it does not justify private provision.
+- Moral hazard limits insurance; it does not justify public provision. Adverse selection does that.
 - Do not count the worker's behavioural response twice: it matters through the budget.
 - The consumption drop measures the value of *more* insurance; a small drop may reflect private saving or family support.
 - A local estimate cannot price a large reform.
