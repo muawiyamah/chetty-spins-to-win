@@ -33,8 +33,21 @@ function figures(src) {
   const marked = src.replace(/!\[\[PP410_L\d+_([^\]]+)\.png\]\]/g, (_, f) => { if (!FIGURES[f]) throw new Error('No figure for ' + f); embeds.push(FIGURES[f]); return `\nFIGURE-${embeds.length - 1}\n`; });
   return [marked, html => html.replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => [].concat(embeds[i]).map(k => `<div data-widget="${k}"></div>`).join(''))];
 }
+// Lines addressed to the author stay in the .md but are left off the web page
+const PERSONAL = { 'PP410_L06_Education.md': [
+  ['*I have no PP440 notes to work from, so correct this if it misjudges what you covered.*\n\n', ''],
+  ['Your class notes sum it up as', 'The class notes sum it up as'],
+  ['Your class notes put it as', 'The class notes put it as'],
+  ['**The outlines are mine:** the project has no PP410 mark schemes.', '**The outlines are unofficial:** they are not from a mark scheme.'],
+  [/### 13\.4 Held back for a timed mock[\s\S]*?(?=\n---\n)/, ''],
+  [' The names of the PP410 notes are placeholders, so change them to match your vault.', ''],
+] };
 function note(file) {
   let src = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '');
+  for (const [from, to] of PERSONAL[file] || []) {
+    if (!(from instanceof RegExp ? from.test(src) : src.includes(from))) throw new Error(`${file} text changed: ${from}`);
+    src = src.replace(from, () => to);
+  }
   const [marked, draw] = figures(src);
   src = marked;
   src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
