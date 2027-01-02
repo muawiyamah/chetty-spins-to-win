@@ -1,47 +1,68 @@
-Q: The three jobs of public pensions (plus one)?
-A: Consumption smoothing, work longevity, longevity insurance; plus redistribution.
+Q: When does rewarding later retirement raise welfare? Give the condition in words and symbols.
+A: Fiscal gain $\frac{\tau-\Delta NPV}{w}\varepsilon$ exceeds smoothing cost $\gamma$ times the late-to-early consumption gap, relative to normal retirees.
 
-Q: Two tests for mandated saving?
-A: Do people under-save, and does the policy raise total saving?
+Q: What share of Danish savers are passive, and how much do automatic contributions add to total saving?
+A: About 85% are passive, so of 100 contributed automatically about 80 is new saving.
 
-Q: Effect of automatic contributions on active and passive savers?
-A: Active: offset, no change. Passive: uncertain, likely up.
+Q: How much did a krone of tax subsidy raise total saving in Denmark?
+A: Under 1 øre: active savers moved money between accounts and passive savers ignored it.
 
-Q: Effect of a saving subsidy on active and passive savers?
-A: Active: uncertain (mostly shifting). Passive: none.
+Q: What is the fiscal gain per krona of steepening Sweden's pension profile?
+A: About 0.15, mostly from income tax on extra work. It is set against the smoothing cost.
 
-Q: Chetty et al. (2014), Denmark: headline results?
-A: About 85% passive; automatic contributions raise total saving by 78–80 per 100; subsidies by under 1 øre per krone.
+Q: Write the pay-as-you-go budget condition.
+A: $t=\rho D$: contribution rate equals pension relative to wage times retirees per worker, because money in equals money out.
 
-Q: Its three research designs?
-A: Job-switch event study; mandatory savings plan RD at DKr 34,500; 1999 subsidy-cut DiD.
+Q: Why is retirement saving the weakest case for state insurance?
+A: Retirement is predictable, so no insurance market has failed. The argument is that people may save too little.
 
-Q: Why is the retirement-consumption puzzle not proof of under-saving?
-A: Spending is not consumption: people may cut work costs and produce more at home.
+Q: Why does a personal savings account fail to protect against stopping work early?
+A: It holds only what was paid in by then, and must now last longer. Insurance pays the unlucky more than they put in.
 
-Q: State the optimal-slope condition for retirement age.
-A: $\frac{\tau-\Delta NPV}{w}\varepsilon > \gamma\left[\frac{c_{late}}{c_{NRA}}-\frac{c_{early}}{c_{NRA}}\right]$: raise the reward for delay if the fiscal gain beats the insurance cost.
+Q: Why would adverse selection stop annuities working?
+A: Those expecting short lives opt out, leaving the long-lived, so the pot can only pay a lower yearly income.
 
-Q: Kolsrud et al. (2024): consumption by retirement age?
-A: Relative to 64–65: 56–60 −5%, 61–63 +3%, 66–69 +10 to 20%.
+Q: Why does a subsidy do so little for total saving?
+A: Passive savers do nothing. Active savers mainly move money from taxed accounts into the subsidised pension.
 
-Q: Kolsrud et al. (2024): policy conclusion?
-A: An S-shaped benefit profile. Fiscal gain about 0.15; rewarding early-career work redistributes rather than insures.
+Q: Why does the lost leisure of someone who delays retirement not enter the formula?
+A: For a small reform they were nearly indifferent already. Only their effect on the budget is first order.
 
-Q: Why does unequal life expectancy matter?
-A: Longer-lived, richer people collect for longer, eroding progressivity.
+Q: Why does the fall in spending at retirement not prove under-saving?
+A: Retirees cook, shop around and drop work costs, so the same living standard needs less spending.
 
-Q: PAYG budget identity and rate of return?
-A: $t=\rho D$. Return is about workforce growth plus wage growth.
+Q: Why is there little trade-off between ages 61 and 65?
+A: Early retirees there include people who can afford to stop, consuming slightly more, so the transfer is not regressive.
 
-Q: Why is privatising PAYG not a free gain?
-A: The legacy debt to current retirees still has to be paid.
+Q: Why can't switching to a funded system avoid paying today's pensioners?
+A: They were promised pensions and never pre-funded them. Workers of the switch pay them and save for themselves.
 
-Q: DB/DC vs PAYG/funded?
-A: Separate choices: who bears risk vs how it is financed. Sweden's NDC is notional DC on a PAYG basis.
+Q: Why can a pension that favours low earners still favour the rich over a lifetime?
+A: It is paid per year of life, and richer people live longer, so they collect for more years.
 
-Q: What happened when the UK pension age rose from 65 to 66?
-A: Employment rose (7.4 and 8.5 points) and poverty among those affected rose sharply.
+Q: Steepening judged by consumption drops instead of levels: which way does the verdict move?
+A: Towards reform. Drops count only insurance, not lifelong poverty, so the cost is smaller and roughly breaks even.
 
-Q: Effect of UK auto-enrolment?
-A: Participation rose from about 55% to about 9 in 10.
+Q: Workers who decide to save more move to generous-pension firms. Which way is pass-through biased?
+A: Upwards: their new wish to save is credited to the employer's contribution.
+
+Q: Disability insurance gets better at identifying who cannot work. Which way should the pension profile go?
+A: Steeper: pensions no longer need to protect those forced out, so work can be rewarded more.
+
+Q: The earliest claiming age rises. Which way do retirement ages move, and who is hurt most?
+A: Later, probably by much. The early option disappears, so those unable to work and without savings lose most.
+
+Q: Spot the mistake: "Pension contributions rose 15%, so the subsidy raised saving."
+A: Money may have moved from bank accounts. Only total saving shows whether anything new was saved.
+
+Q: Spot the mistake: "Raising the full pension age is not a benefit cut, since you can still stop at 65."
+A: Stopping at 65 now gets a smaller pension, so it is a cut, falling on early retirees.
+
+Q: Spot the mistake: "Moving from defined benefit to defined contribution means funding pensions."
+A: One is about what you are promised, the other where money comes from. Sweden's notional accounts are pay-as-you-go.
+
+Q: Draw it: steepening the pension profile.
+A: Retirement age against lifetime pension value; old and steeper lines crossing at a pivot; early retirees below the old line, late retirees above.
+
+Q: Draw it: consumption by retirement age in Sweden.
+A: Four age groups against consumption relative to normal retirees: 56–60 below, 61–63 slightly above, 64–65 reference, 66–69 well above.

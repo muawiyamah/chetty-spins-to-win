@@ -1,83 +1,88 @@
-## The one line
-Benefits should rise until **the insurance value of the last pound equals its moral hazard cost**. Unemployment insurance (UI) was examined in all four papers, 2023–26.
+> **Numbers to know**
+>
+> - Elasticity of unemployment to benefits: about **0.5**.
+> - Consumption drop at job loss: **0.24 − 0.28$r$**, where $r$ is the replacement rate (benefit ÷ wage).
+> - With that elasticity, a **50%** replacement rate is optimal if risk aversion $\gamma$ is **5**.
+> - The best rate is **zero** if $\gamma$ is **2**.
 
-## Why the state insures
-- Risk-averse workers want to smooth consumption between work and unemployment.
-- **Adverse selection** explains why private markets fail and the state provides it.
-- **Moral hazard** explains why cover is limited: more generous benefits mean longer spells.
-- With no behavioural response, first best is full insurance: equal consumption in both states.
+## 1. The problem
 
-## Baily–Chetty condition
-$$\gamma\,\frac{\Delta c}{c} \approx \varepsilon_{1-\pi,\,b}$$
+Unemployment insurance (UI) moves money to people when they value it most, but also makes being unemployed more likely.
 
-- **Left, value:** risk aversion $\gamma$ times the consumption drop at job loss.
-- **Right, cost:** elasticity of time unemployed with respect to the benefit.
-- Left greater than right: raise benefits. Left smaller: cut them.
-- Exact versions weight the elasticity by the tax and benefit terms (for example $\varepsilon/\pi$, or $(b+\tau)/b\cdot\varepsilon$).
+## 2. Why government steps in
 
-**Envelope logic.** A worker who optimises gains nothing at the margin from changing search, so behaviour drops out of their own welfare. It still enters the government budget: this is the **fiscal externality**.
+- **Adverse selection.** Insurers cannot see who is likely to lose their job. At one price, safe workers stay out, the price rises and the market may vanish. Compulsory cover pools everyone.
+- **Recessions** hit everyone together, so private insurers cannot spread the risk.
+- **Saving is a poor substitute.** Everyone must cut consumption, though most never need the buffer, and buffers are tiny.
 
-**Assumptions:** workers optimise; the budget is the only externality; $\gamma$ is known; the change is small.
+**Moral hazard** (weaker effort because of insurance) explains why cover should be limited, not why the state provides it.
 
-**Sufficient statistics vs structural:** the former needs few estimates and is credible but only local; the latter can extrapolate but rests on the model.
+## 3. The model
 
-## Evidence
-**Duration elasticity.** About 0.5 (range roughly 0.5–1.5), from difference-in-differences on changes in maximum benefits. Longer potential duration also lengthens spells: German RD (12 vs 18 months at age 45) shows spikes in exits at exhaustion; in Austria, Nekoei and Weber find longer spells *and* higher re-employment wages.
+A job seeker chooses search effort. Let $\pi$ be the chance of finding work, $w$ the wage, $\tau$ a tax on the employed and $b$ the benefit. Consumption is $c_e=w-\tau$ in work and $c_u=b$ plus any self-insurance out of work. The budget balances: $\pi\tau=(1-\pi)b$.
 
-**Liquidity.** Chetty (2008): about 60% of the duration response is a liquidity effect, not pure moral hazard, which favours more generous benefits.
+If effort could be observed, government would dictate it and give full insurance, $c_u=c_e$. It cannot, so one tool, $b$, must do two jobs: insure and keep incentives.
 
-**Consumption smoothing, Gruber (1997).** PSID 1968–87, 1,604 spells, food consumption, simulated instrument.
-- Drop in consumption $= 0.24 - 0.28r$, where $r$ is the replacement rate.
-- 10 points more replacement cuts the drop by about 2.8 points. Without UI the drop is 22–26%, against 6.8% on average with it.
-- Implied optimum $r^* = (0.24 - \varepsilon/\gamma)/0.28$: $\gamma=2$ gives 0; 4 gives 0.41; 5 gives 0.50; 10 gives 0.68. **The answer hinges on $\gamma$.**
-- Threats: policy endogeneity (states set benefits in response to conditions); food is a narrow measure. Placebo on the employed: 0.017.
+**The Baily–Chetty condition** gives the best benefit:
 
-## Timing and design
-- **Profile over the spell:** pay more early or later? Spinnewijn's approach compares groups by duration; only relative $\gamma$ matters. Sweden (Kolsrud et al. 2018): consumption falls further the longer the spell and moral hazard is smaller for later benefits, so pay the long-term unemployed **more**.
-- Complications: anticipation (the unemployed search less early in the spell because later benefits are generous), savings running out, selection into long spells.
-- **Recessions:** jobs are scarce, so moral hazard costs less and benefits can be more generous.
+$$\gamma\,\frac{\Delta c}{c}\approx\varepsilon$$
 
-## Policy facts
-- UK new-style JSA: £95.55 a week (25+), up to 182 days; a December 2026 "employment insurance" proposal [outside the lectures: check].
-- Belgium: a two-year time limit from 2026 [outside: check].
+- **Left, insurance value:** the extra worth of £1 when unemployed. $\Delta c/c=(c_e-c_u)/c_e$ is **exposure**; $\gamma$, relative risk aversion, is how much people mind it.
+- **Right, moral hazard cost:** the extra cost of delivering that £1. $\varepsilon$ is the % rise in the unemployment probability when benefits rise 1%.
+- **Left larger:** raise benefits. **Right larger:** cut them.
 
-## The diagram
-- Vertical axis: marginal value or cost of moving £1; horizontal: replacement rate $b/w$.
-- **MB slopes down** (more generous benefit, smaller consumption drop); **MC is drawn flat**, a simplification with no good evidence on its slope. Optimum where they cross; if MB starts below MC it is zero.
-- More responsive searchers push MC up and lower $r^*$; more risk aversion or weaker self-insurance push MB up and raise it.
+**Why it is so short.** Effort was already chosen optimally, so a small change in it barely affects the job seeker (the **envelope theorem**). It still costs the government: a **fiscal externality**. The same logic removes saving or a partner's work.
 
-## Why the formula is short
-A small rise in $b$ does three things: moves money to people with higher marginal utility; worsens the budget as effort falls (the **leaky bucket**); and barely changes the worker's own welfare, since she was already optimising. The same envelope logic covers saving, a partner's work or moving in with parents, provided nobody else is affected.
-- **Insurance is not redistribution.** Moving money between one person's good and bad states is efficiency; moving it between people is equity. "Undeserving" is a claim about welfare weights; "they respond strongly" is a claim about $\varepsilon$.
+The exact cost is $\varepsilon/\pi$, since each extra claimant also stops paying tax.
 
-## Identification designs
-| Design | Variation | Limit |
-|---|---|---|
-| Difference-in-differences | Change in the maximum benefit | Needs parallel trends |
-| Regression discontinuity | Longer benefits above an age cutoff | Local to the cutoff |
-| Kink | Slope changes at the benefit cap | Local to the kink |
-| Severance pay | Cash with no strings | Not a price change |
+## 4. The diagram
 
-- A lump-sum redundancy payment does not reward staying out, so any longer search it causes is liquidity. Both channels cost the budget, so the right side uses the whole elasticity, but large liquidity effects mean people are badly insured.
-- **Germany:** exit rates fall from about 12% a month towards 4%, jump at exhaustion (month 12 or 18), and the jump moves with the rule. It falls back afterwards, so only a minority had a job within reach.
-- **Austria:** nine extra weeks from age 40 adds a few days out of work but raises new wages, recovering some tax; the standard formula would overstate the cost.
+![[PP410_L03_Baily-Chetty-diagram.png]]
 
-## Differentiating benefits
-- Falling profiles are usually justified by **anticipation**. Against that: savings run out, the remaining group responds less, though those who stay may also mind low consumption less.
-- If people can choose their group (timing a layoff, adjusting pay) switching adds a cost; it matters more the wider the existing gap.
+**MB** (insurance value) and **MC** (moral hazard cost) cross at the best rate, $r^*$. MC is drawn flat for simplicity; there is no good evidence on its slope.
 
-## Comparing systems
-UK lowest of 18 countries (about 0.1 at the average wage), US about 0.3, Sweden 50%, Germany 67% with children, Switzerland 80%. No country fully insures the average worker.
+## 5. Evidence
 
-## Beyond unemployment
-The same test needs a bad state, a consumption drop and a costly response: pensions (early retirement), disability (claiming), health (over-use). Limits: pensions also move money over a lifetime, illness may change the value of money, and the formula does not deal with who buys cover.
+| Paper | Design | Finding | Main weakness |
+|---|---|---|---|
+| Duration studies (slides; Spinnewijn 2019) | Difference-in-differences: a state raises its maximum benefit | About 0.5; studies range from 0.5 to 1.5 | Needs parallel trends |
+| Gruber 1997 | US panel; **simulated instrument** from state benefit rules | Drop 0.24 − 0.28$r$; without UI it would be 22–26%, not 6.8% | Food only; states may change laws as conditions change |
+| Chetty 2008 | Lump-sum severance pay and liquidity | About 60% of the longer spells is a **liquidity** effect | A cash payment does not test a change in the reward to working |
+| Schmieder et al. | Germany: 12 against 18 months of benefit, by age | Exits spike when benefits run out, and the spike moves with the rule | Local to the age cutoff |
+| Nekoei & Weber 2017 | Austria: nine extra weeks from age 40 | Slightly longer spells, higher new wages | Local to the cutoff |
+| Kolsrud et al. 2018 | Sweden: benefit cap varying by spell length | Bigger consumption drop later; smaller cost of later benefits | Local recommendation |
 
-## Exam traps
-- Longer spells are not automatically waste: part is liquidity, and some gives better job matches.
-- Moral hazard limits insurance; it does not justify public provision. Adverse selection does that.
-- Do not count the worker's behavioural response twice: it matters through the budget.
-- The consumption drop measures the value of *more* insurance; a small drop may reflect private saving or family support.
-- A local estimate cannot price a large reform.
+**Liquidity** means cash lets someone without savings search properly. It still costs the budget, but a large liquidity effect shows people were badly insured.
 
-## Answer shape
-State the trade-off, write the condition and define both sides, give one estimate for each, say which way it points, then name the assumption most likely to fail.
+## 6. What it means for policy
+
+- **Level.** Solving $\gamma(0.24-0.28r)=\varepsilon$ gives $r^*=(0.24-\varepsilon/\gamma)/0.28$, or zero if that is negative. The answer hinges on $\gamma$, which is assumed. Swedish choices of extra cover suggest about 8.
+- **Who gets more.** Apply the condition group by group.
+- **Over the spell.** Later benefits also weaken search early on (**anticipation**). Yet savings run out and those left respond less. Swedish evidence says pay the long-term unemployed **more**.
+- **Recessions.** Jobs are scarce, so moral hazard costs less; benefits can be more generous.
+- **UK.** New Style Jobseeker's Allowance pays a flat £95.55 a week (age 25+) for up to 182 days. A proposed "employment insurance" has no confirmed level: it could be a flat amount [outside; check before quoting].
+- **Belgium** ended benefits after two years in 2026; the lecturer reports little rise in exits to work and many moves to other benefits.
+
+## 7. Limits
+
+- The formula covers a **small** change; it cannot price a large reform.
+- It assumes people optimise. Over-optimism breaks the envelope step.
+- Income tax or moves to other benefits make the cost differ from $\varepsilon$.
+- Spending may misstate wellbeing (home cooking).
+- It covers insurance, not **redistribution** between people. "The unemployed are undeserving" is about welfare weights, not moral hazard.
+
+## 8. Exam traps
+
+- "Minimise moral hazard." Zero benefits would; it is a cost to trade off.
+- "A low replacement rate means poor insurance." Look at the consumption drop.
+- "Behaviour drops out." Only from the person's own welfare, not the budget.
+- "The formula gives the best level." At today's values it gives only the direction.
+- "Longer spells are all waste." Part is liquidity.
+- "$\varepsilon=0.5$ means half a percentage point." It is a 0.5% rise per 1% rise in benefits.
+
+**Past papers** (in all four, 2023–2026):
+
+- Short-term against long-term: 2023 A2, 2024 B1 (a–b).
+- Envelope logic: 2024 B1 (c).
+- Moral hazard cost: 2024 B1 (d), 2025 A2.
+- Beyond UI: 2026 A1; pensions, 2025 B2 (b–c).

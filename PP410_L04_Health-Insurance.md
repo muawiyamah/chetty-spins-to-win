@@ -1010,7 +1010,7 @@ Two things can push income groups apart:
 1. **Differential ageing.** Poorer people develop conditions faster.
 2. **Sorting.** People who fall ill lose income and *join* the low-income group, while healthy people move up.
 
-The change in a group's average is the sum of the two [interpretation check]:
+The change in a group's average is the sum of the two:
 
 $$\underbrace{E[CDI_{a+1}\mid Y_{a+1}=Y]-E[CDI_a\mid Y_a=Y]}_{\text{what you see}}=\text{ageing}+\text{sorting}$$
 

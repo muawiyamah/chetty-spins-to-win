@@ -1,86 +1,91 @@
-## The one line
-Taxes change both **whether** people work and **how much**. Efficiency cost depends on the compensated response; revenue and employment depend on the total response.
+> **Numbers to know**
+>
+> - Hours elasticity for main earners: about **0.1**.
+> - For second earners: **0.5 to 1**, and falling.
+> - US tax credit for low earners (EITC): single mothers' participation up **2.4 points** (Eissa and Liebman).
+> - Participation tax rate: **87%** in Denmark, **37%** in the US.
 
-## Income and substitution effects
-- **Substitution:** a lower tax rate raises the reward for an extra hour, so work more.
-- **Income:** being richer, take more leisure, so work less.
-- The net effect of a tax cut is ambiguous. Who is affected depends on where they sit: a cut above a threshold gives those above it both effects, those below neither.
+## 1. The problem
 
-## Three elasticities
-- **Uncompensated** $\varepsilon^u$: total response. **Income** effect $\eta$. **Compensated** $\varepsilon^c$: substitution only.
-- $\varepsilon^u = \varepsilon^c + \frac{(1-\tau)wh}{y}\,\eta$.
-- Measured with respect to the **net-of-tax rate** $1-\tau$.
-- Only the compensated response measures waste: $dDWL = \frac{\tau}{1-\tau}\,\varepsilon\,wh\,d\tau$.
-- Taxable income responses (Lecture 8) can differ from hours: Denmark 0.05–0.15, US 0.4–0.5.
+Taxes and benefits change both **whether** people work and **how much**, and theory alone cannot say how large the total response is.
 
-## Extensive margin
-Fixed costs of work create non-convex budget sets: people jump from zero to many hours.
-- **Participation tax rate:** the share of earnings lost on taking a job,
-$$1-PTR = \frac{1-\tau_{i}-\tau_{pw}-b}{(1+\tau_{pf})(1+\tau_c)}$$
-($\tau_i$ income tax, $\tau_{pw}, \tau_{pf}$ worker and firm payroll, $\tau_c$ consumption, $b$ lost benefits.)
+## 2. Why the response matters
 
-## In-work credits (EITC)
-| Region | Effect on hours of those working |
-|---|---|
-| Phase-in | Ambiguous |
-| Plateau | Fall (income effect) |
-| Phase-out | Fall (both effects) |
-| Just above | Some fall into it |
+- Employment is a political goal.
+- People in work pay tax instead of drawing benefits.
+- The bigger the response, the larger the efficiency loss and the lower the optimal tax rate.
 
-Participation rises for single adults; second earners may leave. The phase-out cannot be removed without paying everyone.
+## 3. The model
 
-## Evidence
-**Difference-in-differences** problems: parallel trends, other shocks, changing group composition, anticipation or spillovers.
-- **Eissa (1995), TRA86:** wives at the 99th vs 75th percentile. Participation +3.7 points (s.e. 2.8), hours elasticity about 0.8; not robust.
-- **Eissa and Liebman (1996):** single mothers' participation +2.4 points (0.6); 0.9 (1.5) for mothers without high school against better-educated mothers; no fall in hours. Triple differences help.
-- **Kleven (2020):** only the 1993 expansion shows an effect, and it coincides with welfare reform and a boom.
+**Hours (intensive margin).** An extra hour adds $(1-\tau)w$ to consumption, where $\tau$ is the marginal tax rate (on the next pound) and $w$ the wage. A tax rise has two effects:
 
-**Magnitudes:** main earners about 0.1; second earners 0.5–1 and falling.
+- **Substitution:** the next hour pays less, so work less.
+- **Income:** you are poorer, so work more.
 
-## Childcare and cross-country
-- Kleven (2014): participation tax rates of about 87% Denmark, 78 Norway, 77 Sweden, 63 Germany, 56 UK, 37 US. Scandinavia still has high employment, helped by subsidised childcare (about 6% spending).
-- Childcare wedge: earn $1,000, pay 50% tax and $600 care, and work loses money. Elasticities to childcare price −0.1 to −0.35.
+The **uncompensated** elasticity $\varepsilon^u$ is the total response to the net-of-tax rate $1-\tau$. The **compensated** elasticity $\varepsilon^c$ is the substitution effect alone. With $\eta$ the response to non-work income $y$, and $h$ hours:
 
-## Policy facts
-- US EITC 2026 maximum: $4,427, $7,316, $8,231 for one, two, three or more children; phase-in 34/40/45%; phase-out 15.98% or 21.06%.
-- UK Universal Credit: 55% taper; work allowance £710 or £427; about 68% effective rate.
-- UK £100k childcare cliff.
-- [Outside-lecture figures: check before quoting.]
+$$\varepsilon^c=\varepsilon^u-\frac{(1-\tau)wh}{y}\,\eta$$
 
-## Why waste rises faster than the rate
-A lost hour produced $w$ but the worker needed only $(1-\tau)w$, so society loses $\tau w$. A higher tax makes the triangle taller **and** wider: doubling a small tax roughly quadruples the loss. The extra waste equals the revenue lost through behaviour, which is why the elasticity limits tax rates.
+**Only the compensated response measures waste.** The extra deadweight loss (value of work lost) from raising the tax by $d\tau$ is
 
-## Two decisions, two tax rates
-- **One more hour** depends on the marginal rate; **taking a job** on the participation tax rate. A 20% marginal rate can sit beside a large benefit lost on the first day.
-- **Means-testing traps:** €1,000 out of work withdrawn euro for euro leaves the first €1,000 earned worth nothing. Taking support back is a tax.
-- A tax cut cannot discourage a single non-worker from entering: there are no earnings for an income effect.
+$$dDWL=\frac{\tau}{1-\tau}\,\varepsilon^c\,wh\,d\tau$$
 
-## Reading the credit
-- Work falls on the plateau (income effect), in the phase-out (both), just above the cut-off, possibly in the phase-in, and for second earners' participation.
-- A faster phase-out targets better but raises marginal rates; a slower one taxes more people more lightly.
-- Design faults (Gruber): marriage penalty, little for the childless (at most $664 in 2026 [outside]), complexity (about 1 in 7 eligible do not claim), nothing for those unable to work.
+Each lost hour wastes $\tau w$, so doubling a small tax roughly quadruples the loss.
 
-## Doubts about the single-mother evidence
-- Mothers and childless women start at 73% and 95% participation; the control group is near a ceiling; no visible break at 1986; TRA86 changed other things.
-- **Hours puzzle:** no fall (+25 a year, s.e. 15). Possible reasons: a yearly lump sum few understand, hours badly measured, participation more responsive. Kleven argues many did not know of the credit, while losing welfare is immediate and has an income effect.
+**Whether to work (extensive margin).** Fixed costs and means-tested benefits make people choose between no job and a proper job. What matters is the **participation tax rate**: the share of a job's value lost to taxes and withdrawn benefits. A low marginal rate can sit beside a large benefit lost on the first day.
 
-## Childcare or in-work credit?
-| | Childcare subsidy | In-work credit |
-|---|---|---|
-| How | Cuts the fixed cost of work | Tops up pay |
-| Phase-out | None if universal | Always |
-| Waste | Pays for care bought anyway | Cuts hours in phase-out |
+The total response depends on how many people are near the edge, not on how much each worker adjusts.
 
-Subsidise childcare if **cost** keeps parents out; top up pay if **low wages** do. Public spending that complements work may explain Scandinavia's high employment despite high tax.
+## 4. The diagrams
 
-## Exam traps
-- A tax cut need not raise labour supply.
-- Use $1-\tau$, not $\tau$, in elasticities.
-- A small hours elasticity does not mean a small participation elasticity.
-- Income effects matter for revenue and employment but are not deadweight loss.
-- State the control-group assumption before quoting a DiD.
+![[PP410_L07_1-tax-rise.png]]
 
-## Answer shape
-Draw the budget line, split by group and margin, sign each effect, then give one estimate and its weakness.
+![[PP410_L07_3-in-work-credit.png]]
 
-*Only set as 10-mark Section A so far: 2023 A5, 2024 A3, 2025 A5, 2026 A3, A5.*
+An **in-work credit** tops up pay only if you work. For a single adult, entry is clearly encouraged. Hours of those already working are ambiguous in the phase-in and fall on the plateau (income effect) and in the phase-out (both effects). The credit uses family income, so a second earner may stop working.
+
+## 5. Evidence
+
+| Paper | Design | Finding | Main weakness |
+|---|---|---|---|
+| Eissa 1995 | US 1986 top tax cut: wives of very rich men against less rich (difference-in-differences) | Hours elasticity about 0.8 | Imprecise; groups start far apart |
+| Eissa and Liebman 1996 | Single mothers against women without children, 1987 EITC rise | Participation +2.4 points; hours do not fall | Much weaker against better-educated mothers |
+| Kleven 2020 | All EITC reforms, event studies | No clear effect apart from 1993 | Cannot rule out a modest effect |
+| Kleven 2014 | Cross-country comparison | High participation tax rates go with high employment | Not causal |
+| Three childcare studies (Gruber) | Lottery, birthday cut-off, Quebec reform | Elasticity to childcare cost −0.1 to −0.35 | Effects are modest |
+
+**Kleven's tests:** the rise after 1993 kept growing with family size, as welfare dependence did, and between 1994 and 1996 it appeared only in states that had reformed welfare.
+
+**Difference-in-differences** rests on **parallel trends**. Good trends beforehand cannot warn of another shock arriving with the reform: in the 1990s, welfare reform and a boom hit single mothers just as the EITC expanded.
+
+## 6. What it means for policy
+
+- **Keeping people in or out:** if cost keeps parents out, subsidise childcare; if low pay does, top it up.
+- **Phase-outs cannot be designed away.** A credit for low earners only must fall somewhere, and that fall is a tax. Choose steep and short, or gentle and long.
+- **Scandinavia** spends about 6% of total labour income on childcare, preschool and elderly care. These support work, which may offset high taxes.
+- **Childcare wedge:** market work is taxed, home care is not. With $1,000 pay, 50% tax and $600 care, staying home wins.
+- **UK Universal Credit:** 55% taper, about 68% with income tax and National Insurance. It protects non-workers but weakens the reward for earning more [outside; check before quoting].
+
+## 7. Limits
+
+- The response includes more than hours: effort, job choice, avoidance. Denmark's small taxable income elasticity may reflect its tax system (Lecture 8).
+- Estimates depend heavily on the control group.
+- Older estimates may not hold today: second earners now respond less.
+- Kleven shows fragile evidence, not a zero effect. A credit with no behavioural response is still a transfer to poor workers.
+
+## 8. Exam traps
+
+- "A tax cut makes people work more." It depends on whose marginal rate changes.
+- "The EITC raises labour supply." Name the margin and whose.
+- "The marginal rate explains entry." The participation tax rate does.
+- "A 50% to 40% tax cut is a 20% fall." The net-of-tax rate rises 20%.
+- "Hours did not change, so there is no waste." The two effects may cancel.
+- "Parallel trends prove the design." They cannot reveal a simultaneous shock.
+
+**Past papers** (10-mark questions in all four, 2023–2026):
+
+- Tax cuts and labour supply: 2024 A3.
+- Raising participation: 2025 A5.
+- EITC margins: 2026 A5.
+- Deadweight loss: 2026 A3.
+- Denmark's taxable income elasticity: 2023 A5.

@@ -339,7 +339,7 @@ Effects 2 and 3 pull in opposite directions, which is why the total effect is un
 | **New saving in total** | | **£0** |
 | Cost to the government | £0 | £1,150 |
 
-The minister can truthfully say pension saving rose 15%. Yet nobody saves a penny more, and £850 of the £1,150 went to people who did nothing different. That part is called an **inframarginal transfer**: a payment for something people were already doing.
+The minister can truthfully say pension saving rose 15%. Yet nobody saves a penny more, and £1,000 of the £1,150 was paid on saving that was already happening, including the active savers' original £100 each. That part is called an **inframarginal transfer**: a payment for something people were already doing. Of it, £850 goes to passive savers, who did nothing different.
 
 Denmark looks much like this. One krone of subsidy raised total saving by **less than 1 øre** (0.01 krone).
 

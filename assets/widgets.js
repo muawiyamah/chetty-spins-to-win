@@ -71,17 +71,18 @@
   }
 
   // Each topic page draws only its own figures
-  const topic = +(document.querySelector('header h1').textContent.match(/Topic (\d+)/) || [])[1];
+  // Topics 3 to 5 are one lecture each, so their summary pages (titled "Lecture n") draw the same figures
+  const topic = +(document.querySelector('header h1').textContent.match(/^(?:Topic|Lecture) (\d+)/) || [])[1];
   if (topic === 4) {
   // 1. The selection diagram
-  widget('diagram', 'Play: the selection diagram', 'Demand, average cost (AC) and marginal cost (MC) as straight lines. Start from either panel in the note, then move the lines.', {
+  widget('diagram', 'Play: the selection diagram', 'Notice that the market (C) stops left of the efficient point (E) under adverse selection, and goes past it under advantageous selection.', {
     height: 250,
     controls: [
       { id: 'A', label: 'Demand intercept', min: 100, max: 200, step: 5, value: 160 }, { id: 'B', label: 'Demand slope', min: 60, max: 200, step: 5, value: 150 },
       { id: 'a', label: 'Cost intercept', min: 0, max: 150, step: 5, value: 120 }, { id: 'b', label: 'AC falls with Q by (negative: rises)', min: -60, max: 80, step: 5, value: 50 },
       { id: 'l', label: 'Cost of raising £1 of tax (λ)', min: 0, max: 0.6, step: 0.05, value: 0.3 },
     ],
-    buttons: [['Adverse (left panel)', { A: 160, B: 150, a: 120, b: 50 }], ['Advantageous (right panel)', { A: 140, B: 100, a: 20, b: -50 }]],
+    buttons: [['Adverse selection', { A: 160, B: 150, a: 120, b: 50 }], ['Advantageous selection', { A: 140, B: 100, a: 20, b: -50 }]],
   }, (v, s, say) => {
     const m = market(v);
     if (!m) { text(s, 180, 120, 'These lines do not cross inside the market.', 'mut', 'middle'); return say([['Try', 'press one of the panel buttons']]); }
@@ -96,7 +97,7 @@
     for (const [q, p, name] of [[m.qm, m.pm, 'C'], [m.qm, m.MC(m.qm), 'D'], [m.qe, m.pe, 'E']]) { s.append(sv('circle', { cx: X(q), cy: Y(p), r: 3.5, class: 'pt' })); text(s, X(q) + 5, Y(p) - 6, name); }
     for (const q of [m.qm, m.qe]) line(s, X(q), Y(q === m.qm ? m.pm : m.pe), X(q), 205, 'rule');
     text(s, X(m.qm), 217, fix(m.qm), 'mut', 'middle'); text(s, X(m.qe), 217, fix(m.qe), 'mut', 'middle');
-    text(s, 340, 229, 'Share insured', 'mut', 'end'); text(s, 38, 14, 'Price and cost', 'mut');
+    text(s, 340, 229, 'Share insured, Q', 'mut', 'end'); text(s, 38, 14, 'Price and cost', 'mut');
     legend(s, 244, [['trt', 'Demand'], ['ctl', 'AC'], ['est', 'MC'], ['loss', 'CDE', 1], ['grey', 'EGH', 1]]);
     const lines = [['Selection', m.kind], ['Market: share insured, price', `${fix(m.qm)} at ${gbp(m.pm)}`], ['Efficient: share insured, price', `${fix(m.qe)} at ${gbp(m.pe)}`], ['Welfare cost of selection (CDE)', gbp(m.cde), true]];
     if (m.kind === 'Adverse') {
@@ -225,18 +226,19 @@
   const pct = v => fix(v * 100, 0) + '%';
 
   if (topic === 3) {
-  widget('baily', 'Play: the Baily–Chetty diagram', 'Gruber’s line for the consumption drop, 0.24 − 0.28r, against a flat moral hazard cost. Change how much people mind risk and how strongly they respond.', {
-    height: 235,
+  widget('baily', 'Play: the Baily–Chetty diagram', 'Notice where the falling benefit line crosses the flat cost line: that is r*. More risk aversion (γ) moves it right; a bigger elasticity (ε) moves it left.', {
+    height: 248,
     controls: [{ id: 'r', label: 'Replacement rate today (%)', min: 0, max: 85, value: 50 }, { id: 'g', label: 'Risk aversion (γ)', min: 1, max: 10, step: 0.5, value: 5 },
       { id: 'e', label: 'Elasticity (ε)', min: 0.1, max: 1.5, step: 0.05, value: 0.5 }, { id: 'u', label: 'Count lost taxes: use ε/π with 7.6% unemployment', check: true }],
   }, (v, s, say) => {
     const cost = v.u ? v.e / 0.924 : v.e, MB = r => v.g * (0.24 - 0.28 * r), best = Math.max(0, (0.24 - cost / v.g) / 0.28);
     const top = Math.max(MB(0), cost) * 1.12, X = r => 34 + r / 0.857 * 306, Y = y => 195 - y / top * 175, r = v.r / 100;
-    axes(s, 195, 'Replacement rate', 'Value or cost of £1 moved');
+    axes(s, 195, 'Replacement rate, b/w', 'Extra value or cost per £1 moved');
+    for (const x of [0, 0.25, 0.5, 0.75]) text(s, X(x), 208, x ? x * 100 + '%' : '0', 'mut', 'middle');
     line(s, X(0), Y(MB(0)), X(0.857), Y(MB(0.857)), 'trt'); line(s, 34, Y(cost), 340, Y(cost), 'est');
-    line(s, X(r), Y(MB(r)), X(r), 195, 'rule'); dot(s, X(r), Y(MB(r))); text(s, X(r), 208, 'today', 'mut', 'middle');
-    if (best > 0) { dot(s, X(best), Y(cost), 'r*'); }
-    legend(s, 231, [['trt', 'Insurance value (MB)'], ['est', 'Moral hazard cost (MC)']]);
+    line(s, X(r), Y(MB(r)), X(r), 195, 'rule'); dot(s, X(r), Y(MB(r))); text(s, X(r) + 4, 188, 'today', 'mut');
+    if (best > 0) { dot(s, X(best), Y(cost), 'r*'); } else text(s, 40, Y(cost) - 6, 'r* = 0');
+    legend(s, 244, [['trt', 'Insurance value (MB)'], ['est', 'Moral hazard cost (MC)']]);
     say([['Consumption drop today', pct(0.24 - 0.28 * r)], ['Insurance value of the last £1', gbp(MB(r))], ['Moral hazard cost of the last £1', gbp(cost)],
       ['So benefits should', Math.abs(MB(r) - cost) < 0.005 ? 'stay put' : MB(r) > cost ? 'rise' : 'fall', true], ['Best replacement rate (r*)', best > 0 ? pct(best) : '0%: even the first £1 costs more than it is worth', true]]);
   });
@@ -285,6 +287,36 @@
   }
 
   if (topic === 5) {
+  widget('steeper', 'A steeper pension profile', 'Notice that the two lines cross at the pivot age: everyone retiring before it loses, everyone after it gains.', {
+    height: 235, controls: [{ id: 'k', label: 'How much steeper', min: 0, max: 10, value: 6 }],
+  }, (v, s, say) => {
+    const X = a => 34 + (a - 56) / 14 * 306, Y = y => 195 - y * 1.6, old = a => 30 + (a - 56) * 4.5, neu = a => old(a) + (a - 63) * v.k * 0.45;
+    axes(s, 195, 'Retirement age', 'Lifetime pension value');
+    line(s, X(56), Y(old(56)), X(70), Y(old(70)), 'ctl'); line(s, X(56), Y(neu(56)), X(70), Y(neu(70)), 'est'); dot(s, X(63), Y(old(63)));
+    for (const a of [56, 63, 70]) text(s, X(a), 208, a === 63 ? '63 (pivot)' : String(a), 'mut', 'middle');
+    text(s, X(70), Y(old(70)) + 15, 'Old', '', 'end'); if (v.k) text(s, X(70) - 4, Y(neu(70)) - 7, 'New', '', 'end');
+    text(s, X(59), 185, v.k ? 'early: lose' : '', 'mut', 'middle'); text(s, X(67.5), 185, v.k ? 'late: gain' : '', 'mut', 'middle');
+    legend(s, 231, [['ctl', 'Old profile'], ['est', 'New, steeper']]);
+    say([['Retire before the pivot', v.k ? 'lose' : 'no change'], ['Retire after it', v.k ? 'gain' : 'no change'], ['Average generosity', 'unchanged (schematic)', true]]);
+  });
+
+  widget('retire', 'Consumption by retirement age in Sweden', 'Notice that consumption does not rise from 61–63 to 64–65: the overall gradient is flat or slightly reversed there.', {
+    height: 235,
+  }, (v, s) => {
+    const Y = d => 150 - d * 6;
+    line(s, 34, 20, 34, 200, 'axis'); line(s, 34, Y(0), 340, Y(0), 'axis');
+    text(s, 38, 14, 'Consumption relative to normal retirees', 'mut');
+    [['56–60', -5, '−5%'], ['61–63', 3, '+3%'], ['64–65', 0, 'reference'], ['66–69', 10, '+10 to 20%']].forEach(([n, d, lab], i) => {
+      const x = 58 + i * 72;
+      if (d) rect(s, x, Math.min(Y(d), Y(0)), 44, Math.abs(d) * 6, 'fill-trt'); else line(s, x, Y(0), x + 44, Y(0), 'mark');
+      if (i === 3) { line(s, x + 22, Y(20), x + 22, Y(10), 'mark'); line(s, x + 10, Y(20), x + 34, Y(20), 'mark'); } // range: bar to 10%, whisker to 20%
+      text(s, x + 22, i === 3 ? Y(20) - 6 : d < 0 ? Y(d) + 14 : Y(d) - 6, lab, '', 'middle');
+      text(s, x + 22, 215, n, 'mut', 'middle');
+    });
+    line(s, 130, 104, 246, 104, 'rule'); text(s, 188, 98, 'flat or reversed', 'mut', 'middle');
+    text(s, 340, 231, 'Retirement age group', 'mut', 'end');
+  });
+
   widget('panels', 'Play: four pictures to know', 'Pick a panel. A and B are schematics; C and D use the note’s rounded numbers.', {
     height: 215, controls: [{ id: 'k', label: 'Panel B: how much steeper', min: 0, max: 10, value: 5 }],
     buttons: ['A', 'B', 'C', 'D'].map((n, i) => ['Panel ' + n, st => { st.panel = i; }]),
@@ -326,7 +358,7 @@
     height: 0, controls: [{ id: 's', label: 'Subsidy per £100 saved (£)', min: 0, max: 40, value: 10 }, { id: 'a', label: 'Active savers out of 100', min: 0, max: 100, value: 15 }],
   }, (v, s, say) => {
     const moved = v.s ? v.a * 100 : 0, into = 10000 + moved, cost = into * v.s / 100;
-    say([['Money going into pensions', gbp(into, 0)], ['Change in bank saving', gbp(-moved, 0)], ['New saving in total', '£0', true], ['Cost to the government', gbp(cost, 0)], ['Of which paid to people who did nothing different', gbp((100 - (v.s ? v.a : 0)) * v.s, 0), true]]);
+    say([['Money going into pensions', gbp(into, 0)], ['Change in bank saving', gbp(-moved, 0)], ['New saving in total', '£0', true], ['Cost to the government', gbp(cost, 0)], ['Paid on saving that was already in pensions', gbp(100 * v.s, 0), true], ['Of that, to passive savers', gbp((100 - (v.s ? v.a : 0)) * v.s, 0)]]);
   });
 
   widget('8.7', 'Play: steepen or not?', 'The smoothing cost of moving 1 krona to later retirees (K Table 2, at γ = 4, rescaled) against the fiscal gain.', {
@@ -457,7 +489,7 @@
     for (const y of ys) text(s, 28, Y(y) + 4, fy(y), 'mut', 'end');
   };
 
-  widget('taxrise', 'Play: substitution and income effects', 'Utility is ln c + ln(16 − h), which gives the worked example: £20 of other income, and A, B and C at 7, 4.4 and 6.3 hours.', {
+  widget('taxrise', 'Play: substitution and income effects', 'Notice that A to B (substitution) and B to C (income) pull hours in opposite directions. Utility is ln c + ln(16 − h), giving the worked example.', {
     height: 245, controls: [{ id: 'n', label: 'Net wage after the tax change (£)', min: 4, max: 14, step: 0.5, value: 6 }, { id: 'y', label: 'Income without working (£)', min: 0, max: 60, step: 5, value: 20 }],
     buttons: [['A tax rise (£10 to £6)', { n: 6, y: 20 }], ['A tax cut (£10 to £14)', { n: 14, y: 20 }]],
   }, (v, s, say) => {
@@ -472,6 +504,11 @@
     const budget = (c0, slope, cls) => { const from = Math.max(0, -c0 / slope), to = Math.min(11, (180 - c0) / slope); if (to > from) line(s, X(from), Y(c0 + slope * from), X(to), Y(c0 + slope * to), cls); };
     budget(y, 10, 'mark'); budget(y, n, 'mark dash'); budget(cB - n * hB, n, 'rule');
     for (const [h, c, name, dx] of [[hA, cA, 'A', -12], [hB, cB, 'B', -12], [hC, cC, 'C', 6]]) { line(s, X(h), Y(c), X(h), 190, 'rule'); dot(s, X(h), Y(c)); text(s, X(h) + dx, Y(c) + (name === 'C' ? 12 : -5), name); }
+    for (const [from, to, name, yy] of [[hA, hB, 'substitution', 168], [hB, hC, 'income', 183]]) {
+      if (Math.abs(to - from) < 0.2) continue;
+      line(s, X(from), Y(0) - (190 - yy) + 3, X(to), Y(0) - (190 - yy) + 3, 'ctl'); dot(s, X(to), yy + 3);
+      text(s, (X(from) + X(to)) / 2, yy, name, 'mut', 'middle');
+    }
     legend(s, 232, [['mark', 'Old budget'], ['mark dash', 'New budget'], ['trt', 'Old u'], ['est', 'New u']]);
     const r1 = h => Math.round(h * 10) / 10; // so the rows add up as in the note
     const signed = d => (d > 0.005 ? '+' : '') + fix(d, 1) + ' hours';
@@ -517,7 +554,7 @@
     say([['Kept from £1 of pay', fix(top)], ['Divided by', fix(bottom, 3)], ['Share of the job’s cost that becomes consumption', pct(top / bottom)], ['Participation tax rate', pct(1 - top / bottom), true]]);
   });
 
-  widget('credit', 'Play: move along the credit', '40p per £1 up to £10,000, flat at £4,000 to £15,000, then withdrawn. Change the phase-out rate to see the trade-off.', {
+  widget('credit', 'Play: move along the credit', 'Notice the labels at the top: hours of someone already there are ambiguous in the phase-in (?) and fall (↓) on the plateau and in the phase-out.', {
     height: 240, controls: [{ id: 'z', label: 'Earnings (£)', min: 0, max: 45000, step: 500, value: 20000 }, { id: 'r', label: 'Phase-out rate (%)', min: 10, max: 50, step: 2, value: 20 }],
     buttons: [['Phase-in', { z: 5000 }], ['Plateau', { z: 12000 }], ['Phase-out', { z: 20000 }]],
   }, (v, s, say) => {
@@ -527,7 +564,10 @@
     axes(s, 185, 'Earnings (£000)', 'Take-home (£000)'); ticks(s, X, Y, [0, 10000, 20000, 30000, 40000, 50000], [20000, 40000], x => x / 1000, x => x / 1000);
     line(s, X(0), Y(0), X(55000), Y(55000), 'mark');
     curve(s, [0, 10000, 15000, end, 55000].sort((a, b) => a - b).map(x => [X(x), Y(x + credit(x))]), 'est');
-    for (const x of [10000, 15000, end]) line(s, X(x), Y(x + credit(x)), X(x), 185, 'rule');
+    for (const x of [10000, 15000, end]) line(s, X(x), 20, X(x), 185, 'rule');
+    for (const [a, b, name, dir] of [[0, 10000, 'in', '?'], [10000, 15000, 'flat', '↓'], [15000, end, 'phase-out', '↓']]) {
+      const mid = (X(a) + X(b)) / 2; text(s, mid, 32, name, 'mut', 'middle'); text(s, mid, 47, dir, '', 'middle');
+    }
     line(s, X(z), Y(z + credit(z)), X(z), 185, 'rule'); dot(s, X(z), Y(z + credit(z)));
     legend(s, 227, [['mark', 'No credit'], ['est', 'With credit']]);
     const [region, keep, sub, inc, total] = z < 10000 ? ['Phase-in', 1.4, 'more work', 'less work', 'ambiguous'] : z < 15000 ? ['Plateau', 1, 'none', 'less work', 'fall']

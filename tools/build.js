@@ -9,7 +9,7 @@ const esc = md.utils.escapeHtml;
 
 // Pictures referred to in the notes are drawn as interactive figures instead
 const FIGURES = { 'EFC-diagrams': 'diagram', 'five-person-market': 'market', 'moral-hazard': 'hazard', 'who-is-covered': 'covered', 'spiral': 'spiral',
-  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti', 'Laffer-diagram': 'laffer',
+  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti', 'Laffer-diagram': 'laffer', 'Steeper-profile': 'steeper', 'Retirement-consumption': 'retire',
   '1-tax-rise': 'taxrise', '2-fixed-cost': 'fixedcost', '3-in-work-credit': 'credit', '4-control-groups': 'controls' };
 
 // Obsidian callouts ("> [!question]- title") become collapsible boxes

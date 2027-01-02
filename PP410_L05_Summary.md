@@ -1,91 +1,95 @@
-## The one line
-Public pensions do three jobs plus redistribution, and each design choice trades **protection** against **behavioural cost**.
+> **Numbers to know**
+>
+> - About **85%** of Danish savers are passive.
+> - Automatic contributions raise total saving by about **80 per 100**.
+> - Subsidies raise it by under **1 øre per krone**.
+> - The fiscal gain from rewarding later retirement is about **0.15** per krona moved.
 
-## What pensions are for
-1. **Consumption smoothing:** people may under-save (an internality).
-2. **Work longevity:** incentives on when to retire.
-3. **Longevity insurance:** private annuity markets suffer adverse selection.
-- Plus **redistribution**.
+## 1. The problem
 
-## Does mandated saving work?
-Two tests: do people under-save, and does the policy raise **total** saving (not just move it)?
+A pension protects people in old age and against stopping work early, but the protection can make them save less or retire sooner.
 
-| | Active savers | Passive savers |
+## 2. Why government steps in
+
+- **Smoothing** from work to retirement: people may save too little. This is an **internality** (harm to one's own future self), so the case is paternalistic.
+- **Stopping early** (illness, job loss): personal savings give no cover.
+- **Living long:** annuities suffer adverse selection, though its size is disputed, and people misread them.
+- **Redistribution:** a pension formula sees lifetime earnings; income tax sees one year.
+
+## 3. The model
+
+**Saving.** An **active** saver re-plans when policy changes; a **passive** saver leaves their own contributions alone.
+
+| | Automatic contribution | Saving subsidy |
 |---|---|---|
-| Automatic contribution | No change (offset) | Uncertain, likely up |
-| Saving subsidy | Uncertain | None |
+| Active | Offsets it: total unchanged | Moves money; total uncertain |
+| Passive | Total uncertain in theory, up in data | No response |
 
-**Chetty et al. (2014), Denmark.** About 85% are passive. Of 100 in automatic contributions, about 95 reach pensions and 78–80 raise total saving; a subsidy raises total saving by under 1 øre per krone.
-- Designs: job-switch event study; a mandated plan (MSP) RD at DKr 34,500; a 1999 subsidy cut (DiD), where the 48% fall in contributions came entirely from 19% of people.
-- Italy 1992: private saving offset 30–40% of a pension change.
-- The **retirement-consumption puzzle**: spending falls at retirement, but spending is not consumption.
+A policy must pass two tests: people would otherwise save too little, and it raises **total** saving.
 
-## How generous, and at what age?
-**Level:** Baily–Chetty again, $\gamma\,\Delta c/c \approx \varepsilon$.
+**Retirement age.** The trade-off is Baily–Chetty between early and late retirees. Rewarding later retirement raises welfare if
 
-**Slope over retirement age:** reward later retirement only if the fiscal gain beats the insurance loss:
-$$\frac{\tau-\Delta NPV}{w}\,\varepsilon > \gamma\left[\frac{c_{late}}{c_{NRA}}-\frac{c_{early}}{c_{NRA}}\right]$$
+$$\frac{\tau-\Delta NPV}{w}\,\varepsilon>\gamma\left[\frac{\bar c_{late}}{\bar c_{NRA}}-\frac{\bar c_{early}}{\bar c_{NRA}}\right]$$
 
-- The **implicit tax** on work combines contributions with the change in lifetime pension value. Retirement spikes at claiming ages.
+- **Left, fiscal gain:** people work longer. $\tau$ is tax on an extra year, $\Delta NPV$ the extra lifetime pension it earns, $w$ its pay and $\varepsilon$ how strongly retirement responds.
+- **Right, smoothing cost:** money moves from early to late retirees. $\gamma$ is risk aversion; $\bar c$ is average consumption of late, early and normal-age ($NRA$) retirees.
 
-**Kolsrud et al. (2024)**, Swedes born 1938–43:
-- Consumption by retirement age relative to 64–65: 56–60 −5%; 61–63 +3%; 66–69 +10 to 20%.
-- Falls around retirement of 9, 4, 4, 1%.
-- Fiscal gain from delay about 0.15 (45% tax, elasticity 0.22).
-- Insurance cost at $\gamma=4$ (levels / drops): age 60: 0.34/0.21; 63: 0.28/0.12; 65: 0.76/0.14; reform 0.36/0.14.
-- The optimal profile is **S-shaped**. Rewarding early-career work redistributes rather than insures. Wealth predicts the size of the drop.
+People's changed retirement dates do not count in their own welfare: for a small reform, only the nearly indifferent switch.
 
-## Financing and design
-- **Unequal life expectancy** erodes progressivity: the rich collect for longer.
-- **Pay-as-you-go:** budget $t = \rho D$ (tax rate = replacement rate × dependency ratio); return roughly workforce growth plus wage growth.
-- **Funded** earns the market return with risk. Moving from PAYG leaves a **legacy debt**, so privatisation is not a free gain.
-- **DB vs DC** is a separate choice from PAYG vs funded (Sweden's NDC is DC-like and PAYG).
-- Distinguish the **full** pension age from the **earliest** claiming age.
-- Disability insurance is a substitute route out of work.
-- Judge on both **adequacy** and **sustainability**.
+**Funding.** Pay-as-you-go (today's workers pay today's pensions) needs $t=\rho D$: contribution rate equals average pension over average wage, times retirees per worker.
 
-## Policy facts
-- UK State Pension age 66→67 over 2026–28. The 65→66 rise raised employment at 65 by 7.4 points (men) and 8.5 (women) and raised poverty at 65 by 14 points, to 24%.
-- UK auto-enrolment: participation 55% to about 9 in 10, at 8% contributions. Triple lock to 2029.
-- US trust fund runs out in 2032, then pays 78%.
-- [Outside-lecture figures: check before quoting.]
+## 4. The diagrams
 
-## The two insurance jobs, explained
-- **Work longevity:** illness at 55 leaves a personal account small and needing to last longer. Only a system paying more than was paid in can insure it, and tying pensions tightly to years worked weakens that.
-- **Annuities:** pooling 100 people with £100,000, half living 10 years and half 30, pays £5,000 a year against £3,333 alone. If the short-lived opt out, the pot can pay only £3,333. Gruber treats adverse selection as the classic case; the lecturer says private annuities are not that selected. Both accept that people misread annuities as a gamble.
+![[PP410_L05_Steeper-profile.png]]
 
-## Passive savers and defaults
-- A passive saver with 100 more contribution has 100 less take-home pay. Cutting spending raises total saving by 100; running down the bank balance leaves it unchanged. About 82% keep bank saving fixed.
-- A **default** can be switched off (libertarian paternalism); a **mandate** cannot, so it can harm someone with no other savings to run down.
+![[PP410_L05_Retirement-consumption.png]]
 
-## Levels or drops; shocks
-- **Levels** count lifelong poverty (redistribution plus insurance); **drops** compare each group with its own past (insurance only). Choose by what tax and benefits already do.
-- Premature retirees show worsening health and more disability and unemployment benefit; at least half the consumption gap opens in this last stage. Consistent with shocks, not proof of causality.
+## 5. Evidence
 
-## Progressivity and demography
-- A low earner can get the better replacement rate each year yet a worse lifetime return: 1.0 against 1.4 in the worked example (death at 75 vs 87). Say longevity gaps **erode** progressivity; whether they reverse it depends on the formula.
-- Pressures: longer lives, fewer births, slower wage growth. Elderly per 100 of working age: about 13 (1950), 20 (2010), 35 projected from the mid-2030s.
+| Paper | Design | Finding | Main weakness |
+|---|---|---|---|
+| Chetty et al. 2014 | Danish job switches (event study), compulsory 1% (regression discontinuity), subsidy cut (difference-in-differences) | 85% passive; automatic contributions add about 80 per 100; subsidies under 1 øre | Does not show welfare or retirement living standards |
+| Kolsrud et al. 2024 | Swedish registers: consumption by retirement age | Early retirees consume less and fall further; the exception is 61–65 | Fiscal response borrowed from another study |
+| Italy 1992 (Gruber) | Pension cut for young public workers | Private saving made up 30–40% | Assumes parallel trends |
+| Claiming ages (Gruber) | Spikes before and after rule changes, and across countries | Retirement follows pension ages | Cross-country link is only a correlation |
 
-## Reform options
-| Lever | Who carries it, or the catch |
-|---|---|
-| Raise contributions | Workers; discourages work |
-| Steepen the profile | Early retirees, poorer and sicker; only 61–65 is close to a free lunch |
-| Raise statutory age | Those unable to work or with short lives |
-| Index below inflation | The very old, often widows |
-| Link to life expectancy | Short-lived lose most |
-| Privatise | Transition workers pay old promises |
+**The fiscal gain of 0.15** rests on 45% tax and an elasticity of 0.22. These do not simply multiply, as Q38 in the full note explains: the formula uses the elasticity of the ratio of late to early retirees, which is bigger.
 
-- **Disability insurance** decides how steep the profile can be: if it identifies who cannot work, pensions need not; watch for claimants switching programmes.
-- **Privatisation** may raise saving and choice, but PAYG's 2% vs shares' 7% ignores the legacy cost. Fees of 1.24% against 0.19% leave a pot two-thirds the size after 40 years.
+**The smoothing cost** at $\gamma=4$ is 0.28 to 0.76 comparing consumption **levels** (redistribution plus insurance) and 0.12 to 0.21 comparing **drops** around retirement (insurance only).
 
-## Exam traps
-- Higher pension saving is not higher total saving.
-- A subsidy moves only active savers, and they mostly shift money.
-- A falling spending figure at retirement does not prove under-saving.
-- Raising the pension age saves money but loads risk on those least able to work.
+**Spending is not consumption.** Spending falls at retirement, but retirees cook more and have no commuting costs.
 
-## Answer shape
-Name the market or behavioural failure, the instrument, the fiscal effect, the insurance effect, the evidence, then who loses.
+## 6. What it means for policy
 
-*Past papers: 2023 A3; 2024 A5; 2025 B2; 2026 A1, A4.*
+- **To raise saving,** change the default: subsidies reach only active savers, who mostly move money. A default can be switched off; a mandate cannot.
+- **Retirement:** an **S-shaped** profile, with strong rewards only from about 60 to 65. Between 61 and 65 there is little trade-off.
+- **Levels or drops decides:** by levels, steepening fails; by drops, it roughly breaks even at 63 or 65.
+- **Longer-lived, richer people** collect for longer, so progressivity is eroded.
+- **Privatising** does not dodge the **legacy debt** owed to current pensioners. Funding also does not remove longer lives.
+- **Disability insurance** matters: if it protects those who cannot work, pensions can reward work more.
+- **UK:** raising the pension age from 65 to 66 lifted employment at 65 by 7.4 points (men) and 8.5 (women), and poverty at 65 by 14 points. Automatic enrolment took participation from 55% to about 9 in 10 [outside; check before quoting].
+- **US:** the trust fund is projected to run out in 2032, then pay about 78% [outside; check before quoting].
+
+## 7. Limits
+
+- The formula suits **small** reforms.
+- It assumes equal response at all ages, and that consumption is worth the same to each group at the same level.
+- Poor health may change what money is worth; allowing for this cuts the cost by about 20%.
+- The evidence is consistent with shocks forcing early exit, not proof.
+- Swedish and Danish results may not carry elsewhere.
+
+## 8. Exam traps
+
+- "Pension saving rose, so saving rose." Check other accounts.
+- "Passive savers must save more." They might run down the bank balance.
+- "Consumption falls at retirement, so people under-save." Spending falls.
+- "Early retirees are all poor and ill." Some can afford to stop.
+- "Funded against pay-as-you-go is the same as defined contribution against defined benefit." They are separate choices.
+- "A higher full pension age is not a cut." It is.
+
+**Past papers** (pensions in all four, 2023–2026):
+
+- Fiscal pressure: 2023 A3, 2025 B2a.
+- Retirement age: 2024 A5, 2025 B2b, 2026 A4.
+- Baily–Chetty: 2026 A1. Kolsrud evidence: 2025 B2c.
+- Life expectancy: 2025 B2d, 2023 A1.

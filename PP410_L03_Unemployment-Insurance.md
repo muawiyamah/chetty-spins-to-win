@@ -83,7 +83,7 @@ $$\underbrace{\gamma\,\frac{\Delta c}{c}(b^*)}_{\text{insurance value (MB)}}\;\a
 
 *Drawn from the slides' numbers (s.19–20).*
 
-- **Axes:** marginal value or cost of moving £1 (vertical); replacement rate $b/w$ (horizontal).
+- **Axes:** extra value or cost per £1 moved (vertical); replacement rate $b/w$ (horizontal).
 - **MB slopes down:** more generous benefits leave a smaller consumption drop.
 - **MC is drawn flat:** a simplification. The lecturer says there is no good evidence on its slope.
 - **Optimum:** where they cross. If MB starts below MC, the optimum is zero.
@@ -686,11 +686,11 @@ Nothing in the argument is specific to jobs. You need a bad state, a fall in con
 > - **Test:** at $r\approx0.1$ the slide's line gives a drop of about 21%. With $\varepsilon=0.5$, raising benefits passes for any $\gamma$ above about 2.4 [interpretation].
 > - **Caveat:** those are US estimates. Universal Credit and partners' earnings change the UK picture.
 
-> [!question]- Q44. December 2026: the government proposes earnings-related "employment insurance". Assess it.
-> **Facts:** announced on 17 December 2026 by the Prime Minister, Andy Burnham. Press reports suggest about half of previous salary for six months, then a lower rate. **No rate, cap or start date is confirmed.** An earlier plan (March 2025) would merge contributory JSA and ESA into one time-limited benefit.
+> [!question]- Q44. December 2026: the government proposes "employment insurance". Assess it.
+> **Facts:** announced on 17 December 2026 by the Prime Minister, Andy Burnham. The payment level is undecided: it could be linked to earnings or be a flat amount. Press reports suggest about half of previous salary for six months, then a lower rate. **No rate, cap or start date is confirmed.** An earlier plan (March 2025) would merge contributory JSA and ESA into one time-limited benefit.
 > - **For:** at today's low rates, extra insurance is worth a lot.
 > - **How far:** going all the way to 50% needs $\gamma\ge5$ on the slide's numbers. The first steps are easier to justify than the last [interpretation].
-> - **Odd:** it pays *more early and less later*, the reverse of the Swedish evidence (Q24).
+> - **Odd, if the press reports are right:** it would pay *more early and less later*, the reverse of the Swedish evidence (Q24). A flat amount would instead replace less of income the more someone used to earn.
 > - **You would want:** UK estimates of $\Delta c/c$ and $\varepsilon$ by spell length.
 
 > [!question]- Q45. Belgium limited benefits to two years from January 2026. What was expected, and what happened?

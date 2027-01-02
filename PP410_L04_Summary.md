@@ -1,92 +1,94 @@
-## The one line
-Health insurance fails through **selection** and **moral hazard**. Policy must be judged on the welfare it gains against its own costs, not just on coverage.
+> **Numbers to know**
+>
+> - Welfare cost of selection at Alcoa: **\$9.55** per employee a year.
+> - That is about **3%** of the maximum surplus.
+> - A subsidy to the efficient point costs **five times** the gain.
+> - A mandate's loss is **three times** the gain.
+> - Ageing raised US health spending by about **15%**, against a more than five-fold rise.
 
-## Adverse selection
-With private information on risk, those who value insurance most are also the most costly.
-- Demand slopes down; average cost (AC) and marginal cost (MC) slope down too.
-- Competitive equilibrium is where **price = AC**; efficiency is where **price = MC**. So too few people are insured.
-- If $AC = a - bQ$ then $MC = a - 2bQ$.
-- In the extreme the market **unravels**.
-- **Advantageous selection** (the cautious buy more): MC rises with $Q$, giving over-insurance, so a tax is efficient.
+## 1. The problem
 
-## Mandate or subsidy
-- **CDE:** welfare lost from selection (people valuing cover above its cost who stay out). A mandate recovers it.
-- **EGH:** loss from forcing cover on those who value it below cost.
-- $\Delta W_{mandate} = CDE - EGH$.
-- $\Delta W_{subsidy} = CDE - \lambda\,(P_{eqm}-P_{eff})\,Q_{eff}$, with the marginal cost of public funds $\lambda \approx 0.3$.
-- A mandate wins if those gaining outnumber those forced: $Q_{eff}-Q_{eqm} > 1-Q_{eff}$.
+The cost of insuring someone depends on who they are, so one price set to cover buyers' average cost can shut out people who should be insured.
 
-## Testing for selection
-- **Positive correlation test:** do the insured claim more? This mixes selection with moral hazard.
-- **Cost curve test:** does the average cost of buyers change with price? This isolates selection.
+## 2. Why government steps in
 
-**Einav, Finkelstein and Cullen (EFC).** Alcoa, 3,779 employees, price variation across business units.
-- Demand $D = 0.940 - 0.00070p$; $AC = 391.7 + 0.155p$.
-- Equilibrium $Q=0.617$, efficient $Q=0.756$.
-- Selection loss $9.55 per employee, about 3% of the surplus at stake (confidence interval $1–40).
-- A subsidy to reach efficiency costs about five times the gain; a mandate's EGH ($29.46) is about three times it. **Detecting selection does not justify intervention.**
+- **Adverse selection** (the core): sicker people are keener to buy, raising the price.
+- **Externality:** US emergency rooms must treat the uninsured, and others pay.
+- **Internality:** people misjudge risks.
+- **Doctors know more than patients,** inviting over-treatment.
+- **Missing market:** nobody can insure against being born high-risk.
+- **Equity:** unequal health may matter in itself.
 
-Finkelstein and McGarry (long-term care): private information on risk can be offset by selection on taste, so a zero correlation does not mean no selection.
+## 3. The model
 
-## Moral hazard
-Hidden action: insured people use more care because it is cheaper to them.
-- **RAND:** full cover raised spending 40–50% against a large deductible; elasticity −0.1 to −0.2; no average health gain.
-- Japan: RD at age 70, where cost sharing falls, shows use rising.
-- So optimal cover has deductibles and co-payments, less for high-value care.
+Person $i$ is willing to pay $v_i=\pi_i+r_i$: expected claims $\pi_i$ plus a preference for being insured, $r_i$. They buy if $v_i$ is at least the price $p$. The insurer pays only $\pi_i$. $Q$ is the share insured; **AC** is the average cost of everyone insured and **MC** the cost of the last person to join.
 
-## Gruber's four issues
-Risk pooling; the tax subsidy to employer cover; the uninsured; first-dollar coverage.
+- **Demand:** what the next person is willing to pay.
+- **AC** sets the market price, since above it a rival undercuts and below it the insurer loses money. So the market is where **demand meets AC**.
+- **MC** is what society spends to cover that person. So efficiency is where **demand meets MC**.
 
-## Spending growth
-Newhouse (1992): ageing raised spending by about 15%, against a more than five-fold rise, a "tiny fraction" of it. Technology is the main residual. Distinguish the **level** of spending from its **growth**.
+**Adverse selection:** keen buyers are costly, so MC and AC fall as $Q$ rises and MC lies below AC. The market insures too few. With straight lines, MC has AC's intercept and twice its slope.
 
-## Health inequality
-- Large gaps in life expectancy by income: 14 years in the US; over 10 in the Netherlands and Sweden.
-- Three causal stories: income to health, health to income, and a third factor behind both.
-- Danesh et al. (2025), Cause-of-Death Index: 50% of the age-70 gap is in place by 40; 60% reflects ageing and 40% sorting; cancer type explains about half the cancer gap; a doctor in the family matters.
+**Advantageous selection:** if cautious people are also low-risk, MC rises with $Q$. The market insures **too many**.
 
-## Current facts
-US ACA enrolment 2026 fell from 21.8m to 19.2m and the risk score rose 6.3% [outside the lectures: check].
+**Policy.** CDE is the gain lost to selection; EGH is the loss from forcing cover on people who value it below cost. $\lambda$, about 0.3, is the cost of raising £1 of tax. $Q_{eqm}$ is the market's quantity, $Q_{eff}$ the efficient one, and $P_{eqm}$ and $P_{eff}$ the prices buyers face at each.
 
-## Why governments step in
-- **Adverse selection** (the core); **externality** (US emergency rooms treat the uninsured); **internality** (misjudged risk); doctors know more than patients (licensing, pay rules); a **missing market** (nobody can insure against being born high-risk). Separately, **equity**.
-- **Unlike unemployment insurance,** it pays for *treatment*, often chosen by the doctor, and public and private cover coexist, so ask whether treatment improves health.
+$$\Delta W_{\text{mandate}}=CDE-EGH$$
 
-## Choosing the tool
-- **Mandate** when nearly everyone should be insured; **subsidy** when few are insured already and public funds are cheap.
-- A small subsidy can pass where a full one fails: the first people drawn in have the largest gap between value and cost.
-- One premium for all moves money from healthy to sick, progressive if the sick are poorer.
-- **More information for insurers** could remove selection, but the sick would pay far more. Partial pricing is no halfway house: pricing by family size raised EFC's welfare cost from $9.55 to $12.92.
+$$\Delta W_{\text{subsidy}}=CDE-\lambda\,(P_{eqm}-P_{eff})\,Q_{eff}$$
 
-## Detecting the type of selection
-Compare buyers of the **same plan at different prices**: if a higher price leaves costlier buyers, selection is adverse, and moral hazard cannot explain it. Price must vary for reasons unrelated to health.
+**Only with straight-line curves,** a mandate beats the market if $Q_{eff}-Q_{eqm}>1-Q_{eff}$. With curved lines, compare the two areas.
 
-*Worked example:* price £50 to £70, take-up 60% to 40%, average claims £55 to £62. Leavers cost $(0.6\times55-0.4\times62)/0.2=£41$: cheaper people left.
+**Moral hazard** is separate: the insured face a lower price, so use care worth less than it costs. Selection gives too little *insurance*; moral hazard too much *care*.
 
-## Doctors, payment and cost control
-- **Third-party payment:** neither doctor nor patient bears the cost. US Medicare's 1983 switch to a fixed sum per admission cut lengths of stay.
-- Cost sharing is cheap in health terms **on average**, but low-income patients with high blood pressure did worse under copayments.
-- Patient charges and HMOs lower the spending **level**, not its growth; a hard cap could slow growth but block care people value.
+## 4. The diagram
 
-## Systems and policy
-| System | Handles selection by | Cost |
-|---|---|---|
-| UK | Tax-funded universal cover | Tax distortion, waiting |
-| US employers | Pooling by job | Lose the job, lose the pool |
-| US individual | Pricing rules and subsidies | Healthy can leave |
+![[PP410_L04_EFC-diagrams.png]]
 
-The ACA combined community rating, a mandate and subsidies. The penalty has been $0 since 2019 and enhanced subsidies ended in 2025, after which enrolment fell and risk rose (not clean evidence: other rules changed too).
+## 5. Evidence
 
-**Match health-gap policy to cause:** faster ageing calls for early prevention; illness lowering income for disability insurance and work support; lack of knowledge for outreach; differences in cancer type for prevention and research.
+| Paper | Design | Finding | Main weakness |
+|---|---|---|---|
+| Einav, Finkelstein & Cullen 2010 (EFC) | Alcoa: business units set different prices for the same plans | Adverse selection, but small: about 3% of surplus | One firm, two similar plans; prices were chosen, not random |
+| Finkelstein & McGarry 2006 | Long-term care; people's own risk beliefs | Private risk information exists, offset by tastes for insurance | Cannot separate selection from moral hazard |
+| RAND (reported by Newhouse) | Random assignment to plans | Full cover raised spending 40–50% against a large deductible; no average health gain | Poor, high-blood-pressure patients did worse with charges |
+| Newhouse 1992 | Growth accounting | Technology, not ageing, is the main suspect | A residual is indirect evidence |
+| Danesh et al. 2025 | Dutch medication records linked to income | Half the age-70 chronic disease gap exists by 40: 60% faster ageing, 40% sick people becoming poorer | Descriptive; sees treated illness only |
+| Chen et al. | Relatives of new medical against law students | A doctor in the family lowers mortality | Assumes parallel paths |
 
-## Exam traps
-- Selection is about hidden **information**; moral hazard about hidden **action**.
-- Average cost pricing, not marginal, sets the market outcome.
-- A mandate is not free: some lose.
-- Higher spending with insurance is not all waste; some is access.
-- A correlation between income and health is not a causal effect.
+**Testing for selection.** Compare buyers of the **same plan at different prices**: if a higher price leaves costlier buyers, selection is adverse.
 
-## Answer shape
-Draw demand, AC and MC; mark equilibrium and efficiency; shade CDE; add the policy's cost; then say what evidence would decide it.
+## 6. What it means for policy
 
-*Past papers: 2023 A1, A3, A4; 2024 B2; 2025 A3; 2026 A1, A2, B2.*
+- **Measure before fixing.** At Alcoa both a subsidy and a mandate would lower welfare. The ranking is empirical, not theoretical.
+- **Mandate** when nearly everyone should be insured; **subsidy** when few are and taxes are cheap.
+- **Advantageous selection** reverses the advice: tax, don't subsidise.
+- **Moral hazard:** cost-share on low-value care; protect the chronically ill.
+- **US:** the Affordable Care Act combined a ban on health-based pricing, a mandate and subsidies. The penalty is now zero and enhanced subsidies have ended; enrolment fell and risk rose, though other rules also changed [outside; check before quoting].
+- **UK:** tax-funded cover removes selection, but taxes distort and waiting rations care.
+- **Health gaps:** match policy to cause, such as prevention for faster ageing and disability insurance for illness that cuts income.
+- **Spending growth:** charges cut the level once; growth continues.
+
+## 7. Limits
+
+- EFC's framework takes contracts as fixed, so misses plans distorted to attract the healthy.
+- It assumes choices reveal true value.
+- It ignores equity: one price moves money from healthy to sick.
+- Moral hazard is held fixed, not solved.
+
+## 8. Exam traps
+
+- "The market equilibrium is where demand meets MC." It meets AC.
+- "Insured people claim more, so selection is adverse." Moral hazard gives the same pattern.
+- "Selection exists, so intervene." Existence is not size.
+- "The subsidy bill is the social cost." Multiply by $\lambda$.
+- "A mandate makes everyone better off." Some pay more than they value.
+- "Universal insurance means equal health." Sweden and the Netherlands still have gaps over 10 years.
+
+**Past papers** (health in all four, 2023–2026):
+
+- Direction of selection: 2024 B2a, 2025 A3, 2026 B2c.
+- Diagram and welfare cost: 2023 A4, 2024 B2b–d, 2026 B2a.
+- Mandate or subsidy: 2024 B2e, 2026 B2b.
+- Inequality: 2023 A1, 2026 A2, 2026 B2d.
+- Spending growth: 2023 A3. Baily–Chetty: 2026 A1.
