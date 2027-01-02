@@ -6,6 +6,8 @@
 
 [Topic 5: Social Security and Pensions](PP410_L05_Social-Security.md)
 
+[Topic 6: Education](PP410_L06_Education.md)
+
 [Lecture 8: Taxable Income Responses](PP410_L08_Taxable-Income.md)
 
 [Lecture 7: Labour Supply Responses](PP410_L07_Labour-Supply.md)

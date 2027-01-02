@@ -10,7 +10,8 @@ const esc = md.utils.escapeHtml;
 // Pictures referred to in the notes are drawn as interactive figures instead
 const FIGURES = { 'EFC-diagrams': 'diagram', 'five-person-market': 'market', 'moral-hazard': 'hazard', 'who-is-covered': 'covered', 'spiral': 'spiral',
   'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti', 'Laffer-diagram': 'laffer', 'Steeper-profile': 'steeper', 'Retirement-consumption': 'retire',
-  '1-tax-rise': 'taxrise', '2-fixed-cost': 'fixedcost', '3-in-work-credit': 'credit', '4-control-groups': 'controls' };
+  '1-tax-rise': 'taxrise', '2-fixed-cost': 'fixedcost', '3-in-work-credit': 'credit', '4-control-groups': 'controls',
+  'Education-diagrams': ['edu-free', 'edu-voucher', 'edu-subsidy', 'edu-spence'] };
 
 // Obsidian callouts ("> [!question]- title") become collapsible boxes
 function render(text) {
@@ -30,7 +31,7 @@ function render(text) {
 function figures(src) {
   const embeds = [];
   const marked = src.replace(/!\[\[PP410_L\d+_([^\]]+)\.png\]\]/g, (_, f) => { if (!FIGURES[f]) throw new Error('No figure for ' + f); embeds.push(FIGURES[f]); return `\nFIGURE-${embeds.length - 1}\n`; });
-  return [marked, html => html.replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => `<div data-widget="${embeds[i]}"></div>`)];
+  return [marked, html => html.replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => [].concat(embeds[i]).map(k => `<div data-widget="${k}"></div>`).join(''))];
 }
 function note(file) {
   let src = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '');
@@ -47,7 +48,7 @@ function note(file) {
 
 const TOPICS = [[2, 'Externalities, Public Goods & Internalities'], [3, 'Unemployment Insurance'], [4, 'Health Insurance'],
   [5, 'Social Security'], [6, 'Education'], [9, 'Taxation: Labour Supply, ETI and Design (Lectures 7-9)']];
-const NOTES = { 3: 'PP410_L03_Unemployment-Insurance.md', 4: 'PP410_L04_Health-Insurance.md', 5: 'PP410_L05_Social-Security.md' };
+const NOTES = { 3: 'PP410_L03_Unemployment-Insurance.md', 4: 'PP410_L04_Health-Insurance.md', 5: 'PP410_L05_Social-Security.md', 6: 'PP410_L06_Education.md' };
 // Topics taught over several lectures get a page of cards, one per lecture
 const LECTURES = { 9: [[7, 'Labour Supply', 'PP410_L07_Labour-Supply.md'], [8, 'Taxable Income Responses', 'PP410_L08_Taxable-Income.md'], [9, 'Tax Design']] };
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
@@ -134,7 +135,7 @@ for (const [file, section, covers, source] of PRACTICE) {
 
 // Revision: a two-page summary and a flashcard deck for each consolidated note
 const REVISION = [[3, 'Unemployment Insurance', 'topic-3'], [4, 'Health Insurance', 'topic-4'], [5, 'Social Security', 'topic-5'],
-  [7, 'Labour Supply', 'lecture-7'], [8, 'Taxable Income Responses', 'lecture-8']];
+  [6, 'Education', 'topic-6'], [7, 'Labour Supply', 'lecture-7'], [8, 'Taxable Income Responses', 'lecture-8']];
 const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
 const links = (l, on, full) => row([[`${full}.html`, 'Full notes'], [`summary-${l}.html`, 'Two-page summary'], [`cards-${l}.html`, 'Flashcards']], on, 'pills');
 for (const [l, name, full] of REVISION) {

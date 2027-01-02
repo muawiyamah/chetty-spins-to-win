@@ -387,6 +387,88 @@
   });
   }
 
+  if (topic === 6) {
+  // Made-up numbers from the note: income 100, price 1, three families who spend 10%, 30% and 60% on school
+  const Y0 = 100, SHARE = [0.1, 0.3, 0.6];
+  const util = (a, c, e) => (1 - a) * Math.log(c) + a * Math.log(e);
+  const span = (a, b, n = 80) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+  const frame = (s, xMax) => {
+    const X = e => 34 + e / xMax * 306, Y = c => 190 - c / 130 * 175;
+    axes(s, 190, 'School quality e', 'Other spending c');
+    for (let x = 0; x <= xMax; x += 20) text(s, X(x), 203, x, 'mut', 'middle');
+    for (const y of [50, 100]) text(s, 28, Y(y) + 4, y, 'mut', 'end');
+    return { X, Y };
+  };
+  const hollow = (s, x, y) => s.append(sv('circle', { cx: x, cy: y, r: 4, class: 'cf-dot' }));
+  const names = (s, X, Y, pts, dy = -7) => pts.forEach(([e, c], i) => text(s, X(e) + 3, Y(c) + dy, i + 1));
+  const avg = xs => xs.reduce((t, x) => t + x, 0) / xs.length;
+  const before = SHARE.map(a => [a * Y0, Y0 - a * Y0]);
+  const voucherChoice = v => SHARE.map(a => { const e = Math.max(v, a * (Y0 + v)); return [e, Math.min(Y0, Y0 + v - e)]; });
+  const list = pts => pts.map(p => fix(p[0], 0)).join(', ');
+
+  widget('edu-free', 'A. A free school adds one point', 'Notice that family 2 moves left, to less schooling, because the free point beats their old private choice. Made-up numbers [practice].', {
+    height: 245, controls: [{ id: 'q', label: 'Free school quality', min: 5, max: 50, value: 20 }],
+  }, (v, s, say) => {
+    const q = v.q, { X, Y } = frame(s, 120);
+    const after = SHARE.map((a, i) => util(a, Y0, q) > util(a, before[i][1], before[i][0]) ? [q, Y0] : before[i]);
+    line(s, X(0), Y(Y0), X(Y0), Y(0), 'trt');
+    line(s, X(0), Y(Y0), X(q), Y(Y0), 'mark dash'); line(s, X(q), Y(Y0), X(q), Y(Y0 - q), 'mark dash');
+    // family 2's indifference curve through the old choice
+    const a = SHARE[1], U = util(a, before[1][1], before[1][0]);
+    curve(s, span(5, 110).map(e => [e, Math.exp((U - a * Math.log(e)) / (1 - a))]).filter(p => p[1] <= 128).map(p => [X(p[0]), Y(p[1])]), 'est');
+    before.forEach(([e, c]) => hollow(s, X(e), Y(c)));
+    after.forEach(([e, c]) => dot(s, X(e), Y(c)));
+    dot(s, X(q), Y(Y0)); text(s, X(q) + 7, Y(Y0) - 5, 'free school', 'mut');
+    names(s, X, Y, before, 14);
+    legend(s, 232, [['trt', 'Private budget'], ['mark dash', 'With free school'], ['est', 'Family 2']]);
+    say([['Quality before (families 1, 2, 3)', list(before)], ['Quality after', list(after), true], ['Average quality', `${fix(avg(before.map(p => p[0])), 0)} → ${fix(avg(after.map(p => p[0])), 0)}`], ['Public cost', fix(q * after.filter(p => p[1] === Y0).length, 0)]]);
+  });
+
+  widget('edu-voucher', 'B. A voucher shifts the whole line', 'Notice that the new line is parallel to the old one, so every family moves right (hollow dot to solid dot). Made-up numbers [practice].', {
+    height: 245, controls: [{ id: 'v', label: 'Voucher value', min: 0, max: 40, value: 20 }],
+  }, (v, s, say) => {
+    const q = v.v, { X, Y } = frame(s, 140), after = voucherChoice(q);
+    line(s, X(0), Y(Y0), X(Y0), Y(0), 'ctl dash');
+    line(s, X(0), Y(Y0), X(q), Y(Y0), 'trt'); line(s, X(q), Y(Y0), X(Y0 + q), Y(0), 'trt');
+    before.forEach(([e, c], i) => { line(s, X(e), Y(c), X(after[i][0]), Y(after[i][1]), 'rule'); hollow(s, X(e), Y(c)); });
+    after.forEach(([e, c]) => dot(s, X(e), Y(c)));
+    names(s, X, Y, after);
+    legend(s, 232, [['ctl dash', 'Before'], ['trt', 'With voucher']]);
+    say([['Quality before (families 1, 2, 3)', list(before)], ['Quality after', list(after), true], ['Average quality', fix(avg(after.map(p => p[0])), 0)], ['Public cost', fix(3 * q, 0)]]);
+  });
+
+  widget('edu-subsidy', 'C. A subsidy pivots the line', 'Notice that the lines cross: low spenders do better under the voucher, high spenders under the subsidy. The voucher is worth 20. Made-up numbers [practice].', {
+    height: 245, controls: [{ id: 's', label: 'Subsidy (% of price)', min: 0, max: 45, step: 2.5, value: 37.5 }],
+  }, (v, s, say) => {
+    const sub = v.s / 100, p = 1 - sub, { X, Y } = frame(s, 180), vou = voucherChoice(20);
+    const after = SHARE.map(a => [a * Y0 / p, Y0 - a * Y0]);
+    line(s, X(0), Y(Y0), X(Y0), Y(0), 'ctl dash');
+    line(s, X(0), Y(Y0), X(20), Y(Y0), 'trt'); line(s, X(20), Y(Y0), X(Y0 + 20), Y(0), 'trt');
+    line(s, X(0), Y(Y0), X(Y0 / p), Y(0), 'est');
+    vou.forEach(([e, c]) => dot(s, X(e), Y(c)));
+    after.forEach(([e, c]) => s.append(sv('circle', { cx: X(e), cy: Y(c), r: 4, class: 'est-dot' })));
+    after.forEach(([e, c], i) => text(s, X(e) + 2, Y(c) - (i ? 7 : 19), i + 1));   // family 1 sits above the flat voucher line
+    legend(s, 232, [['ctl dash', 'Before'], ['trt', 'Voucher'], ['est', 'Subsidy']]);
+    say([['Voucher: quality (families 1, 2, 3)', list(vou)], ['Subsidy: quality', list(after), true], ['Average: voucher, subsidy', `${fix(avg(vou.map(x => x[0])), 0)}, ${fix(avg(after.map(x => x[0])), 0)}`], ['Public cost: voucher, subsidy', `60, ${fix(after.reduce((t, x) => t + sub * x[0], 0), 0)}`]]);
+  });
+
+  widget('edu-spence', 'D. Signalling: only the able climb the step', 'Notice that the less able (steep line) gain nothing by reaching the step at 4 years, while the able (flat line) gain. Made-up numbers [practice].', {
+    height: 245, controls: [{ id: 'e', label: 'Years required for the high wage', min: 1, max: 12, value: 4 }],
+  }, (v, s, say) => {
+    const need = v.e, X = x => 34 + x / 12 * 306, Y = w => 190 - (w - 20) / 45 * 175;
+    axes(s, 190, 'Years of education', 'Wage');
+    for (let x = 0; x <= 12; x += 2) text(s, X(x), 203, x, 'mut', 'middle');
+    for (const w of [30, 40, 50]) text(s, 28, Y(w) + 4, w, 'mut', 'end');
+    line(s, X(0), Y(30), X(need), Y(30), 'mark'); line(s, X(need), Y(30), X(need), Y(50), 'rule'); line(s, X(need), Y(50), X(12), Y(50), 'mark');
+    const ray = (k, cls) => { const end = Math.min(12, 35 / k); line(s, X(0), Y(30), X(end), Y(30 + k * end), cls); };
+    ray(5, 'est'); ray(2, 'trt');
+    dot(s, X(need), Y(50)); line(s, X(need), Y(30), X(need), 190, 'rule');
+    legend(s, 232, [['mark', 'Wage offered'], ['est', 'Less able'], ['trt', 'Able']]);
+    const low = 50 - 5 * need, high = 50 - 2 * need;
+    say([['Less able: net if they copy (against 30)', fix(low, 0)], ['Able: net if they study (against 30)', fix(high, 0)], ['Types separate?', low <= 30 && high >= 30 ? 'yes' : low > 30 ? 'no: everyone copies' : 'no: not worth it for anyone', true], ['Able against average pay of 40', fix(high - 40, 0)]]);
+  });
+  }
+
   if (/^Lecture 8:/.test(document.querySelector('header h1').textContent)) {
   const money = v => gbp(v, 0);
   widget('eti', 'Play: the revenue you lose is the extra deadweight loss', 'Notice that the strip the Treasury loses (dB) joins the deadweight loss triangle. Average income is £40,000; the money figures are first-order approximations.', {
