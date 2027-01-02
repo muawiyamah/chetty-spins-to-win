@@ -13,3 +13,5 @@
 [Answering guide](PP410_Answering_Guide.md)
 
 [Practice questions: Section A](PP410_Practice_Section_A.md)
+
+[Practice questions: Section B](PP410_Practice_Section_B.md)

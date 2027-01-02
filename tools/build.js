@@ -115,6 +115,10 @@ guide = guide.slice(0, guide.indexOf('\n## Appendix C'))
   .replace(/\\\[([\s\S]*?)\\\]/g, (_, m) => `$$\n${m.trim()}\n$$`).replace(/\\\((.*?)\\\)/g, (_, m) => `$${m}$`);   // \[ \] and \( \) maths
 page('answering-guide.html', 'Answering guide · PP410', 'Answering guide', 'PP410', tabs(2) + doc(guide));
 
-// Practice questions: its own tab, all sets on one page
-const practice = fs.readFileSync(path.join(root, 'PP410_Practice_Section_A.md'), 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n/m, '');
-page('practice.html', 'Practice questions · PP410', 'Practice questions', 'PP410 · Section A, Sets 2 to 6', tabs(3) + doc(practice));
+// Practice questions: its own tab, one page per exam section
+const PRACTICE = [['practice.html', 'Section A', 'Sets 2 to 6', 'PP410_Practice_Section_A.md'], ['practice-b.html', 'Section B', 'Weeks 2 to 4', 'PP410_Practice_Section_B.md']];
+for (const [file, section, covers, source] of PRACTICE) {
+  const text = fs.readFileSync(path.join(root, source), 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n/m, '');
+  const sections = `<div class="tabs sub">${PRACTICE.map(([href, name]) => `<a${href === file ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
+  page(file, `Practice questions, ${section} · PP410`, 'Practice questions', `PP410 · ${section}, ${covers}`, tabs(3) + sections + doc(text));
+}
