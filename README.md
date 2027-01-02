@@ -9,3 +9,5 @@
 [Lecture 8: Taxable Income Responses](PP410_L08_Taxable-Income.md)
 
 [Lecture 7: Labour Supply Responses](PP410_L07_Labour-Supply.md)
+
+[Answering guide](PP410_Answering_Guide.md)
