@@ -357,24 +357,45 @@
 
   if (/^Lecture 8:/.test(document.querySelector('header h1').textContent)) {
   const money = v => gbp(v, 0);
-  widget('eti', 'Play: the revenue you lose is the extra deadweight loss', 'Raise a flat tax and watch the strip the Treasury gains (dM) and the strip it loses (dB). Average income is £40,000; the figures are first-order approximations.', {
-    height: 215, controls: [{ id: 't', label: 'Tax rate now (%)', min: 10, max: 70, value: 50 }, { id: 'd', label: 'Rise (points)', min: 1, max: 15, value: 10 }, { id: 'e', label: 'ETI (ε)', min: 0, max: 1, step: 0.05, value: 0.5 }],
+  widget('eti', 'Play: the revenue you lose is the extra deadweight loss', 'Notice that the strip the Treasury loses (dB) joins the deadweight loss triangle. Average income is £40,000; the money figures are first-order approximations.', {
+    height: 232, controls: [{ id: 't', label: 'Tax rate now (%)', min: 10, max: 70, value: 50 }, { id: 'd', label: 'Rise (points)', min: 1, max: 15, value: 10 }, { id: 'e', label: 'ETI (ε)', min: 0, max: 1, step: 0.05, value: 0.5 }],
     buttons: [['The worked example', { t: 50, d: 1, e: 0.25 }]],
   }, (v, s, say) => {
     const t = v.t / 100, d = v.d / 100, e = v.e, z = 40000, dM = z * d, lost = t / (1 - t) * e * z * d;
-    const n = 1 - t, n2 = n - d, width = 1 - Math.min(0.9, e * d / n);
-    const X = q => 34 + q * 240, Y = p => 185 - p * 160, q = X(1), q2 = X(width);
-    rect(s, 34, Y(n), q2 - 34, Y(n2) - Y(n), 'fill-trt'); rect(s, q2, Y(1), q - q2, Y(n) - Y(1), 'loss');
-    poly(s, [[q, Y(1)], [q + 70, Y(1)], [q, Y(n)]], 'grey');
-    line(s, 34, 185, 352, 185, 'axis'); line(s, 34, 12, 34, 185, 'axis');
-    line(s, 34, Y(1), q + 70, Y(1), 'mark'); line(s, 34, Y(n), q, Y(n), 'mark'); line(s, 34, Y(n2), q2, Y(n2), 'mark dash');
-    line(s, q, Y(n), q + 70, Y(1), 'mark');
-    line(s, q, Y(n), q, 185, 'rule'); line(s, q2, Y(n2), q2, 185, 'rule');
-    text(s, 28, Y(1) + 4, '1', 'mut', 'end'); text(s, 28, Y(n) + 4, '1−τ', 'mut', 'end');
-    text(s, q, 198, 'z', '', 'middle'); if (q - q2 > 9) text(s, q2, 198, 'z′', '', 'middle');
-    text(s, 38, 14, 'Net-of-tax rate', 'mut'); text(s, 352, 198, 'Income', 'mut', 'end');
-    legend(s, 212, [['fill-trt', 'dM gained', 1], ['loss', 'dB lost', 1], ['grey', 'Existing loss', 1]]);
+    const n = 1 - t, n2 = n - d;
+    // Supply as a share of today's income: 1 at 1 − τ, with slope set by the elasticity
+    const supply = p => 1 - e * (n - p) / n, z2 = supply(n2), z0 = supply(1);
+    const wide = Math.max(1.5, z0) * 1.06, X = q => 34 + q / wide * 306, Y = p => 190 - p * 160;
+    rect(s, X(0), Y(n), X(z2) - X(0), Y(n2) - Y(n), 'fill-trt'); rect(s, X(z2), Y(1), X(1) - X(z2), Y(n) - Y(1), 'loss');
+    poly(s, [[X(1), Y(1)], [X(z0), Y(1)], [X(1), Y(n)]], 'grey');
+    line(s, 34, 190, 340, 190, 'axis'); line(s, 34, 16, 34, 190, 'axis');
+    line(s, 34, Y(1), 340, Y(1), 'mark'); line(s, 34, Y(n), X(1), Y(n), 'mark'); line(s, 34, Y(n2), X(z2), Y(n2), 'mark dash');
+    const low = Math.max(0, n2 - 0.08);
+    line(s, X(supply(low)), Y(low), X(z0), Y(1), 'trt');
+    line(s, X(1), Y(n), X(1), 190, 'rule'); line(s, X(z2), Y(n2), X(z2), 190, 'rule');
+    text(s, 28, Y(1) + 4, '1', 'mut', 'end'); text(s, 28, Y(n) + 1, '1−τ', 'mut', 'end');
+    text(s, X(1) + 2, 203, 'z', '', 'middle'); if (X(1) - X(z2) > 9) text(s, X(z2) - 2, 203, 'z′', '', 'middle');
+    text(s, (X(0) + X(z2)) / 2, (Y(n) + Y(n2)) / 2 + 4, 'dM', '', 'middle');
+    if (X(1) - X(z2) > 14) text(s, (X(z2) + X(1)) / 2, (Y(1) + Y(n)) / 2, 'dB', '', 'middle');
+    text(s, 4, 10, 'Net-of-tax rate, 1 − τ', 'mut'); text(s, 340, 216, 'Taxable income, z', 'mut', 'end');
+    legend(s, 229, [['fill-trt', 'dM gained', 1], ['loss', 'dB lost', 1], ['grey', 'DWL triangle', 1], ['trt', 'Supply']]);
     say([['Mechanical gain per person (dM)', money(dM)], ['Lost through behaviour (dB)', money(lost)], ['Net revenue', money(dM - lost)], ['Extra deadweight loss', money(lost), true], ['Share of the mechanical gain lost', pct(lost / dM)]]);
+  });
+
+  widget('laffer', 'Play: the Laffer curve', 'Notice where the hump peaks, and that a bigger ε or α moves the peak left. The curve’s shape, τ(1 − τ)^(αε), is illustrative; revenue is scaled so the peak is 100.', {
+    height: 232, controls: [{ id: 'a', label: 'Pareto parameter (α)', min: 1, max: 3.5, step: 0.1, value: 2 }, { id: 'e', label: 'ETI (ε)', min: 0, max: 1, step: 0.05, value: 0.5 }],
+    buttons: [['ETI 0.2', { a: 2, e: 0.2 }], ['ETI 0.5', { a: 2, e: 0.5 }]],
+  }, (v, s, say) => {
+    const k = v.a * v.e, star = 1 / (1 + k), f = t => t * (1 - t) ** k, top = f(star);
+    const X = t => 34 + t * 306, Y = r => 190 - r * 1.55;
+    line(s, 34, 190, 340, 190, 'axis'); line(s, 34, 16, 34, 190, 'axis');
+    curve(s, Array.from({ length: 201 }, (_, i) => [X(i / 200), Y(100 * f(i / 200) / top)]), 'est');
+    line(s, X(star), Y(100), X(star), 190, 'rule'); dot(s, X(star), Y(100));
+    text(s, X(star), Y(100) - 9, 'peak ' + pct(star), '', 'middle');
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) text(s, X(t), 203, t * 100 + '%', 'mut', 'middle');
+    for (const r of [50, 100]) text(s, 28, Y(r) + 4, String(r), 'mut', 'end');
+    text(s, 4, 10, 'Revenue (index)', 'mut'); text(s, 340, 219, 'Top tax rate, τ', 'mut', 'end');
+    say([['Revenue-maximising rate, 1/(1 + αε)', pct(star), true], ['Left of the peak', 'a rise raises revenue'], ['Right of the peak', 'a rise loses revenue']]);
   });
 
   widget('3.5', 'Play: where is the peak?', 'Top-bracket Laffer rate τ* = 1 / (1 + αε). The coloured line is your α; the dashed lines are α = 1 (flat tax) and α = 3.5.', {

@@ -1,85 +1,104 @@
-## The one line
-The elasticity of taxable income (ETI) summarises every response to a tax rate, but it is a sufficient statistic only when shifted income is not taxed elsewhere and there are no other externalities.
+> **Numbers to know**
+>
+> - The elasticity of taxable income (ETI) is about **0.1 to 0.4**.
+> - US top shares: the estimate falls from **1.71 to 0.58** with time trends.
+> - US high earners: **0.57** for taxable income, **0.17** for broad income (before deductions).
+> - UK Pareto parameter $\alpha$ (section 3): about **2**.
 
-## Definition and channels
-$$\varepsilon = \frac{dz/z}{d(1-\tau)/(1-\tau)}$$
-Four channels: labour supply, capital responses, avoidance, evasion (**real** vs **reporting**).
+## 1. The problem
 
-## Efficiency and optimal rates
-- $dDWL = -dB = \frac{\tau}{1-\tau}\,\varepsilon\,z\,d\tau$ (envelope theorem: only the fiscal loss counts).
-- Revenue-maximising flat rate: $\tau^* = \frac{1}{1+\varepsilon}$.
-- Top rate: $\tau^* = \frac{1}{1+\alpha\varepsilon}$, where $\alpha = z/(z-\bar z)$. Lower $\alpha$ means a thicker tail: UK about 2, US 1.8–2 (Lecture 9 slides; Saez–Slemrod–Giertz and Diamond–Saez use 1.5), Scandinavia 3.5.
-- With social weight $g$ on top earners: $\tau^* = \frac{1-g}{1-g+\alpha\varepsilon}$.
-- UK: 45% above £125,140; about 54% combined before VAT.
+A higher tax rate can shrink reported income through much more than hours of work, by an amount that is hard to measure.
 
-## When ETI is not sufficient
-Income shifting to another taxed base or year; externalities; evasion fines; non-optimising behaviour.
-- With shifting to a base taxed at $t$, share $s$: $dR = dM\left[1-\frac{\tau - st}{1-\tau}\,\varepsilon\alpha\right]$, so revenue lost is smaller.
-- **Slemrod's hierarchy:** timing responds most, then avoidance, then real behaviour.
+## 2. Why the response matters
 
-## Estimating it: four problems
-1. The tax rate depends on income (reverse causality).
-2. Rising inequality: biases estimates up for a cut, down for a rise.
-3. Mean reversion: biases down for a cut, up for a rise.
-4. Retiming income.
+- Every pound leaving the tax base loses revenue.
+- Under conditions (section 7), that lost revenue is also the efficiency cost, so one number, the ETI, is a **sufficient statistic**.
+- It also fixes the revenue peak.
 
-## Methods and evidence
-**Top income shares:** assumes the share would otherwise have stayed constant. US TRA86 gives about 1.36; on a longer series 1.71 without a trend, falling to 0.82, 0.74 and 0.58 with trends. 1993: +0.45 becomes −0.39 once retiming is removed.
+## 3. The model
 
-**Feldstein (1995):** panel 1985 and 1988; ETI 1–3 (1.10 and 3.05). Only 57 top taxpayers; needs parallel trends and equal elasticities across groups.
+Let $z$ be reported taxable income, $\tau$ the marginal tax rate and $1-\tau$ the **net-of-tax rate**: what you keep from one more pound. With $d$ meaning "a small change in", the ETI, $\varepsilon$, is
 
-**Kleven and Schultz (2014), Denmark:** instrument with the mechanical tax change. Labour income 0.214 (1987); across all reforms 0.05 wage earners, 0.10 self-employed; capital larger; −0.19 without controlling for income.
+$$\varepsilon=\frac{dz/z}{d(1-\tau)/(1-\tau)}$$
 
-**Bunching:** at a **kink**, $\frac{dz^*}{z^*} \approx \varepsilon\,\frac{dt}{1-t}$; **notches** give a dominated region. Assumes a smooth counterfactual.
-- **Chetty et al. (2011):** search costs and hours constraints damp individual responses; bigger, widely shared kinks move more. Bunching 0.24 for self-employed vs 0.01 for wage earners.
+That is the percentage change in income over the percentage change in what people keep. It sums four channels: labour and capital responses (mostly **real**), avoidance and evasion (**reporting**). So it is at least as large as the labour supply elasticity.
 
-**Consensus:** about 0.1–0.4.
+**Trade-off.** A rise of $d\tau$ brings a **mechanical** gain, $dM=z\,d\tau$: extra tax on income still reported. It also brings a **behavioural** loss, $dB=\tau\,dz$, which is negative because income falls.
 
-## Policy implication
-- The ETI is not a fixed number: it depends on the tax base and enforcement.
-- **Gruber and Saez:** 0.57 for taxable income vs 0.17 for broad income, so the revenue-maximising rate moves from 54% to 80%.
-- So: cut the rate **or** fix the base.
-- UK rates: dividends 39.35%, capital gains 24%, corporation tax 25%; savings and property to 49% from April 2027; 60% effective band at £100k. [Outside-lecture figures: check.]
+- Taxpayers lose only $dM$: they were already at their best choice, so changing behaviour slightly costs them almost nothing (**envelope theorem**).
+- The Treasury gains $dM+dB$.
+- The difference is the extra deadweight loss (DWL):
 
-## ETI versus labour supply elasticity
-The ETI is at least as large, since it includes labour plus everything else. So a lower ETI in Denmark than the UK need not mean Danes' labour supply is less elastic.
+$$dDWL=-dB=\frac{\tau}{1-\tau}\,\varepsilon\,z\,d\tau$$
 
-## Is the UK near the peak?
-| ETI | $\tau^*$ at $\alpha=2$ | Reading |
-|---|---|---|
-| 0.5 (US-like) | 50% | About at the peak |
-| 0.2 (Danish-like) | about 70% | Well below it |
-Compare the **total** wedge, not the 45% income tax rate alone. The conclusion turns on one uncertain number, so identification matters.
+It is zero at a zero rate and rises with the rate, ETI and income.
 
-- The Laffer rate is a **ceiling**: it puts no weight on taxpayers. Above it a cut helps them and raises revenue, so the rate is Pareto inefficient.
-- Reagan: 70% to 50% could have raised money at ETI 0.5; 50% to 28% is much harder to defend.
+**Top rate.** Let $\bar z$ be the top-bracket threshold and $z$ now the average income of people above it. The **Pareto parameter** $\alpha=z/(z-\bar z)$ measures how thin the top is: a high $\alpha$ means few very high incomes. The mechanical gain applies only to income above $\bar z$, but the response applies to all of $z$. Revenue peaks where gain equals loss, at the **Laffer rate** $\tau^*$:
 
-## More on failures of sufficiency
-Shifting to another base or year, external benefits (charity) and fines all mean the ETI **overstates** the cost; non-optimisers can go either way. The result also assumes no income effects, otherwise use the compensated elasticity.
+$$\tau^*=\frac{1}{1+\alpha\varepsilon}$$
 
-## Which design to trust
-| Design | Fails when |
-|---|---|
-| Top shares, one reform | Inequality trending or reform anticipated |
-| Top shares with trends | Results depend on the trend chosen |
-| DiD by income group | Rich on a different path |
-| DiD at the same income | Few reforms allow it |
-| Bunching | People cannot fine-tune income |
+For a flat tax, $\alpha=1$.
 
-- **Basic tension:** big reforms overcome frictions but hit the rich as a group, leaving no good control.
-- **Micro vs macro:** small changes on a few can understate the long-run response of a whole system.
-- Why Denmark is lower: better identification **and** broad bases with third-party reporting; the authors cannot separate them.
+## 4. The diagrams
 
-## Cut the rate, or cut the ETI?
-Close loopholes, align rates across income types, improve reporting and audits. If the response is avoidance this usually wins and can be fairer; if real, the rate matters more. Enforcement has costs and some reliefs serve a purpose. With the system fixed, the type of response does not matter to revenue; when it can be redesigned, it does.
+![[PP410_L08_ETI-diagrams.png]]
 
-## Exam traps
-- Reported income falling does not mean less work.
-- Laffer rate is revenue-maximising, not welfare-maximising unless $g=0$.
-- A high elasticity from avoidance argues for base broadening, not only a lower rate.
-- Bunching gives a local, compensated-type estimate, possibly attenuated by frictions.
+![[PP410_L08_Laffer-diagram.png]]
 
-## Answer shape
-Define ETI, write the formula, say which channel dominates, give a method and its bias, then choose rate or base.
+## 5. Evidence
 
-*A 25-mark question every year: 2023 A5, A6, B3; 2024 A4, B3; 2025 A4, B3; 2026 A3, B1.*
+**Threats.** Income sets the tax rate, so studies use reforms. Rising inequality and **mean reversion** (an unusually good year fading) bias the ETI in opposite directions:
+
+- **Top-rate cut:** inequality up, mean reversion down.
+- **Top-rate rise:** inequality down, mean reversion up.
+
+**Retiming** income towards the low-tax year usually inflates short-run estimates.
+
+**Top-share estimator.** With $s_0$ and $s_1$ the top group's share of income before and after, $\tau_0$ and $\tau_1$ its tax rates, and $\ln$ the natural log:
+
+$$\varepsilon=\frac{\ln s_1-\ln s_0}{\ln(1-\tau_1)-\ln(1-\tau_0)}$$
+
+It assumes the share would otherwise have stayed constant.
+
+| Paper | Design | Finding | Main weakness |
+|---|---|---|---|
+| Top shares (Saez et al. 2012) | US top 1%, 1960–2006 | 1986 reform: 1.36. Series: 1.71, or 0.58 with trends. 1993 rise: 0.45, or −0.39 over a wider window | Rising inequality; arbitrary trend; retiming |
+| Feldstein 1995 | Difference-in-differences, same taxpayers, 1985 and 1988 | 1 to 3 | 57 people in top group; mean reversion; needs equal elasticities |
+| Gruber & Saez 2002 | US panel, instrumental variables | 0.57 at the top, 0.11–0.18 lower down | Sensitive to controls for starting income |
+| Kleven & Schultz 2014 | Denmark: tax change at unchanged income as instrument | Labour: 0.21 (1987), 0.05–0.10 (all reforms). Capital higher | One country with strong enforcement |
+| Chetty et al. 2011 | Denmark: **bunching** (pile-up at a tax threshold) | Implied elasticity 0.01 for wage earners, 0.24 for self-employed | Frictions; self-employed partly evasion |
+
+## 6. What it means for policy
+
+The ETI also depends on the tax base and enforcement, so facing a high one, government can:
+
+1. **Cut the rate**, which suits real responses.
+2. **Cut the ETI**: broaden the base, align rates across income types, improve reporting and audits. Usually better against avoidance, and can be fairer, but enforcement costs money and some reliefs serve a purpose.
+
+With $\alpha=1.5$, an ETI of 0.17 instead of 0.57 raises $\tau^*$ from 54% to 80%.
+
+**UK.** With $\alpha=2$, an ETI of 0.5 gives $\tau^*=50\%$; 0.2 gives about 70%. Compare the **total** tax on an extra pound, not just the 45% income tax: about 54% with National Insurance, before VAT [own, outside]. Dividends (39.35%), capital gains (24%) and corporation tax (25%) leave room to relabel income [outside; check before quoting].
+
+## 7. Limits
+
+- The ETI **overstates** the cost if income shifts to another taxed base or year, the response has external benefits (charity) or evaders pay fines. If people don't optimise, the error can go either way.
+- The formulas ignore income effects.
+- The Laffer rate maximises **revenue**, not welfare. With social weight $g$ on top earners' extra pound, the optimal rate, $(1-g)/(1-g+\alpha\varepsilon)$, is lower whenever $g>0$.
+- Big reforms get noticed but lack clean controls; small quirks give controls but may be ignored.
+
+## 8. Exam traps
+
+- "The ETI is the labour supply elasticity." So a lower Danish ETI need not mean Danes' labour supply responds less.
+- "The mechanical effect is deadweight loss." It is a transfer to government.
+- "Rising inequality always biases the ETI up." Not for a tax rise.
+- "A high $\alpha$ means a thick tail." It means a thin one.
+- "The Laffer rate is the optimal rate." Only with zero weight on those taxed.
+- "A high ETI means cut the rate." Or fix the base.
+
+**Past papers** (a 25-mark question every year):
+
+- Estimation: 2023 A6, 2024 A4, 2025 B3, 2026 B1.
+- Denmark versus UK: 2023 A5.
+- Deadweight loss: 2023 B3, 2026 A3.
+- Laffer rate: 2023 B3, 2024 B3, 2025 A4, 2026 B1.
+- Avoidance: 2024 B3, 2026 B1.

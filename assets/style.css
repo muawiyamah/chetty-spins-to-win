@@ -158,3 +158,11 @@ main p,main li{overflow-wrap:anywhere}
   .summary li{margin:0}
   .summary .katex-display{margin:3pt 0}
 }
+.summary blockquote{padding:.6rem 1rem;border:1px solid var(--head);border-radius:10px}
+.summary blockquote p,.summary blockquote ul{margin:.2rem 0}
+@media print{
+  .summary .widget{margin:4pt 0;padding:4pt 0;border:0;background:none;break-inside:avoid}
+  .summary .widget .controls,.summary .widget .buttons,.summary .widget .readout{display:none}
+  .summary .widget svg{max-width:21rem}
+}
+@media screen{.summary table:has(th:nth-child(4)){min-width:34rem}}

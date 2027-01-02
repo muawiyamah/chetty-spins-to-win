@@ -9,7 +9,7 @@ const esc = md.utils.escapeHtml;
 
 // Pictures referred to in the notes are drawn as interactive figures instead
 const FIGURES = { 'EFC-diagrams': 'diagram', 'five-person-market': 'market', 'moral-hazard': 'hazard', 'who-is-covered': 'covered', 'spiral': 'spiral',
-  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti',
+  'Baily-Chetty-diagram': 'baily', 'Pension-diagrams': 'panels', 'ETI-diagrams': 'eti', 'Laffer-diagram': 'laffer',
   '1-tax-rise': 'taxrise', '2-fixed-cost': 'fixedcost', '3-in-work-credit': 'credit', '4-control-groups': 'controls' };
 
 // Obsidian callouts ("> [!question]- title") become collapsible boxes
@@ -26,17 +26,22 @@ function render(text) {
   }
   flush(); return out;
 }
+// Swaps picture embeds for markers before rendering, then for the figure's slot after
+function figures(src) {
+  const embeds = [];
+  const marked = src.replace(/!\[\[PP410_L\d+_([^\]]+)\.png\]\]/g, (_, f) => { if (!FIGURES[f]) throw new Error('No figure for ' + f); embeds.push(FIGURES[f]); return `\nFIGURE-${embeds.length - 1}\n`; });
+  return [marked, html => html.replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => `<div data-widget="${embeds[i]}"></div>`)];
+}
 function note(file) {
   let src = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '');
-  const embeds = [];
-  src = src.replace(/!\[\[PP410_L\d+_([^\]]+)\.png\]\]/g, (_, f) => { if (!FIGURES[f]) throw new Error('No figure for ' + f); embeds.push(FIGURES[f]); return `\nFIGURE-${embeds.length - 1}\n`; });
+  const [marked, draw] = figures(src);
+  src = marked;
   src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
   const introEnd = src.indexOf('\n## ');   // only the opening box: elsewhere it would break $$ maths
   src = src.slice(0, introEnd).replace(/^(> .*)(?=\n> )/gm, '$1  ') + src.slice(introEnd);
   let n = 0;
   src = src.replace(/^> \[!\w+\] (.*)$/gm, '> **$1**\n>');   // boxes that don't fold
-  return render(src).replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => `<div data-widget="${embeds[i]}"></div>`)
-    .replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
+  return draw(render(src)).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
     .replace(/<h2>/g, () => `<h2 id="s${++n}">`).replace(/<h1>[\s\S]*?<\/h1>/, '');
 }
 
@@ -135,8 +140,10 @@ const links = (l, on, full) => row([[`${full}.html`, 'Full notes'], [`summary-${
 for (const [l, name, full] of REVISION) {
   const pad = String(l).padStart(2, '0'), title = `Lecture ${l}: ${name}`;
   fs.writeFileSync(path.join(root, `${full}.html`), read(`${full}.html`).replace(DISCLAIMER, () => `${DISCLAIMER}\n${notesTabs}\n${links(l, `${full}.html`, full)}`));
+  const [summary, draw] = figures(read(`PP410_L${pad}_Summary.md`));
   page(`summary-${l}.html`, `${title}, summary · PP410`, title, 'PP410 · Two-page summary',
-    `${revision('revision.html')}\n${links(l, `summary-${l}.html`, full)}\n<div class="summary">${doc(read(`PP410_L${pad}_Summary.md`))}</div>`);
+    `${revision('revision.html')}\n${links(l, `summary-${l}.html`, full)}\n<div class="summary">${draw(doc(summary))}</div>`,
+    summary === read(`PP410_L${pad}_Summary.md`) ? '' : '<script src="assets/widgets.js"></script>\n');
   const deck = read(`PP410_L${pad}_Flashcards.md`).trim().split(/\n\n+/).map(block => {
     const m = block.match(/^Q: (.*)\nA: ([\s\S]*)$/);
     if (!m) throw new Error(`Bad card in L${pad}: ${block}`);
