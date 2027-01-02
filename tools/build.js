@@ -68,7 +68,7 @@ ${scripts}<script src="assets/page.js"></script>
 `);
 }
 
-const TABS = [['index.html', 'Topics'], ['exam-strategy.html', 'Exam strategy'], ['answering-guide.html', 'Answering guide']];
+const TABS = [['index.html', 'Topics'], ['exam-strategy.html', 'Exam strategy'], ['answering-guide.html', 'Answering guide'], ['practice.html', 'Practice questions']];
 const tabs = on => `<div class="tabs">${TABS.map(([href, name], i) => `<a${on === i ? ' class="on"' : ''} href="${href}">${name}</a>`).join('')}</div>`;
 
 const ready = n => NOTES[n] || (LECTURES[n] || []).some(l => l[2]);
@@ -114,3 +114,7 @@ edit('Check your lecture notes for how far these were covered.', 'Check the lect
 guide = guide.slice(0, guide.indexOf('\n## Appendix C'))
   .replace(/\\\[([\s\S]*?)\\\]/g, (_, m) => `$$\n${m.trim()}\n$$`).replace(/\\\((.*?)\\\)/g, (_, m) => `$${m}$`);   // \[ \] and \( \) maths
 page('answering-guide.html', 'Answering guide · PP410', 'Answering guide', 'PP410', tabs(2) + doc(guide));
+
+// Practice questions: its own tab, all sets on one page
+const practice = fs.readFileSync(path.join(root, 'PP410_Practice_Section_A.md'), 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n/m, '');
+page('practice.html', 'Practice questions · PP410', 'Practice questions', 'PP410 · Section A, Sets 2 to 6', tabs(3) + doc(practice));

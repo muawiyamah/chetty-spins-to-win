@@ -127,6 +127,7 @@
       .forEach(([n, t]) => list.append(el('li', {}, el('a', { href: `topic-${n}.html` }, `${n}. ${t}`))));
     list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')));
     list.append(el('li', {}, el('a', { href: 'answering-guide.html' }, 'Answering guide')));
+    list.append(el('li', {}, el('a', { href: 'practice.html' }, 'Practice questions')));
     tools.append(themeButton);
     menu.append(list, tools);
   }

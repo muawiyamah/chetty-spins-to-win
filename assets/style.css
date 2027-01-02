@@ -115,6 +115,6 @@ body{position:relative}
 .widget line.fill-trt,.widget line.grey{stroke:none}
 .widget .buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;font-size:.82rem}
 .controls input[type=number]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}
-.tabs{display:flex;gap:1.5rem;border-bottom:1px solid var(--line);margin:0 0 1.5rem}
-.tabs a{padding:.5rem 0;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 1.5rem;border-bottom:1px solid var(--line);margin:0 0 1.5rem}
+.tabs a{white-space:nowrap;padding:.5rem 0;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a.on{color:var(--fg);font-weight:700;border-color:var(--head)}

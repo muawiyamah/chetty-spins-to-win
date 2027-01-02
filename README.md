@@ -11,3 +11,5 @@
 [Lecture 7: Labour Supply Responses](PP410_L07_Labour-Supply.md)
 
 [Answering guide](PP410_Answering_Guide.md)
+
+[Practice questions: Section A](PP410_Practice_Section_A.md)
